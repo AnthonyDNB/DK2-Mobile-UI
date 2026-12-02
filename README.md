@@ -2,7 +2,7 @@
 
 A utility mod that replicates the mobile UI layout on PC, making it easier for mod developers to design, test, and port GUI elements for mobile versions of their mods. Eg Custom Deploys and HUD edits.
 
-NOTE: This is not really meant to use for playing, only for aiding in mod development to work on elements so it's quite rough on some edges.
+Note: This is intended strictly as a mod development utility, not for regular gameplay. Expect rough edges and unfinished elements.
 
 This version is ported from the v1.13.7 Android release.
 
