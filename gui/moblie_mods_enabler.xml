@@ -1,0 +1,32 @@
+<GUIItems>
+
+	<EventActionBatch name="GAME_GUI_LOADTIME_ACTIONS">
+			<Action type="Show" target="moblie_mod_button_enabler"/>
+	</EventActionBatch>
+
+
+	<Item name="moblie_mod_button_enabler" origin="0 0" hidden="true">
+		<OnOpen> <!-- Extra Buttons doesn't work beacuse most likely there is multiple instances in the game so I am piggybacking Send Feedback -->
+			<Action type="AddMeToParent" target="Send Feedback"/>
+		</OnOpen>
+
+		<Item origin="147 -120">
+			<StaticImage origin="-300 0">
+				<RenderObject2D texture="data/textures/gui/square.tga" color="0c0b0b80" sizeX="104" sizeY="104"/>
+			</StaticImage>
+			<Button origin="-300 0" tooltip="@menu_mods">
+				<RenderObject2D texture="data/textures/gui/menu_mods_icon_normal.dds" blendMode="none" scaleX="1.4" scaleY="1.4"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/gui/menu_mods_icon_hover.dds" blendMode="none" scaleX="1.4" scaleY="1.4"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/gui/menu_mods_icon_hover.dds" blendMode="none" scaleX="1.3" scaleY="1.3"/>
+					<Action type="Hide" target="Menu_Main"/>
+
+					<Action type="TriggerEvent" target="GUI_GAME_MODS_SCREEN_OPENED"/>
+					<Action type="Show" target="Menu_Mods"/>
+				</OnClick>
+			</Button>
+		</Item>
+	</Item>
+</GUIItems>
