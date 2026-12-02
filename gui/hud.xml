@@ -1,0 +1,1452 @@
+<GUIItems>
+
+<Item name="#HUD_Deploy" origin="0 0" hidden="true">
+	<Item name="HUD_Paused">
+		<Button name="HUD_Deploy_Play" origin="600 -500" align="shsv" tooltip="@menu_deploy_go_ttip" sizeX="165" sizeY="165">
+			<RenderObject2D texture="data/textures/hud/play_normal.dds" scale="1.137" blendMode="normal" color="ffffffb4"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/play_hover.dds" scale="1.137"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/play_normal.dds" scale="1.137"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_PLAY_PAUSE"/>
+			</OnClick>
+		</Button>
+
+		<Button name="HUD_Deploy_Menu" origin="-1150 -580" align="shsv">
+			<RenderObject2D texture="data/textures/hud/menu_normal.dds" scale="1.5" blendMode="normal" color="ffffffb4"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/menu_hover.dds" scale="1.5"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/menu_normal.dds" scale="1.5"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_OPEN_INGAME_MENU"/>
+				<Action type="Hide" target="HUD_ExtraButtons"/>
+			</OnClick>
+		</Button>
+	</Item>
+</Item>
+
+<Item name="HUD" origin="0 0" hidden="true">
+	<Item name="HUD_PlanningMode">
+		<Button name="HUD_PlanningMode_Play" origin="940 -300" align="shsv" sizeX="165" sizeY="165">
+			<RenderObject2D texture="data/textures/hud/play_normal.dds" scale="1.137" blendMode="normal" color="ffffffb4"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/play_hover.dds" scale="1.137"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/play_hover.dds" scale="1.137"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_PLAY_PAUSE"/>
+			</OnClick>
+		</Button>
+
+		<Item name="HUD_Timer_Planning" origin="0 -600" align="sv">
+			<StaticImage>
+				<RenderObject2D texture="data/textures/hud/timer_planning.dds"/>
+			</StaticImage>
+
+			<StaticText name="HUD_Timer" text="XX:XX" font="header_3" textColor="ffa203"/>
+
+			<!--
+				Container so a layout can flip the caption below the timer when the timer sits at the top of
+				the screen. It has to be a plain Item wrapping the text rather than the StaticText itself:
+				StaticText bakes its glyph positions at build time and renders them relative to its PARENT,
+				so a SetOrigin on a StaticText does nothing.
+			-->
+			<Item name="HUD_Timer_PlanningLabel" origin="0 60">
+				<StaticText origin="0 0" text="@menu_hud_planning" font="header_4" textColor="ffa203"/>
+			</Item>
+		</Item>
+
+		<Button name="#HUD_ResetPlans" origin="770 -400" align="shsv" sizeX="80" sizeY="80" tooltip="@menu_hud_resetplans_ttip">
+			<RenderObject2D texture="data/textures/hud/reset_plan_normal.dds" scale="1.5" blendMode="normal" color="ffffffb4"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/reset_plan_hover.dds" scale="1.5"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/reset_plan_hover.dds" scale="1.5"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_RESET_PLANS"/>
+			</OnClick>
+		</Button>
+	</Item>
+
+	<Item name="HUD_Paused">
+		<!-- hardcoded size to be a bit smaller, to account for the increased size from within code -->
+		<Button name="HUD_Paused_Play" origin="940 -300" align="shsv" sizeX="165" sizeY="165">
+			<RenderObject2D texture="data/textures/hud/play_normal.dds" scale="1.137" blendMode="normal" color="ffffffb4"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/play_hover.dds" scale="1.137"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/play_normal.dds" scale="1.137"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_PLAY_PAUSE"/>
+			</OnClick>
+		</Button>
+
+		<Item name="HUD_Timer_Paused" origin="0 -600" align="sv">
+			<StaticImage origin="0 0">
+				<RenderObject2D texture="data/textures/hud/timer_paused.dds"/>
+			</StaticImage>
+
+			<StaticText origin="0 0" name="HUD_Timer" text="XX:XX" font="header_3" textColor="ffa203"/>
+		</Item>
+	</Item>
+
+	<Item name="HUD_Playing">
+		<Button name="HUD_Playing_Pause" origin="940 -300" align="shsv" sizeX="165" sizeY="165">
+			<RenderObject2D texture="data/textures/hud/pause_normal.dds" scale="1.137" blendMode="normal" color="ffffffb4"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/pause_hover.dds" scale="1.137"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/pause_normal.dds" scale="1.137"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_PLAY_PAUSE"/>
+			</OnClick>
+		</Button>
+
+		<Item name="HUD_Timer_Playing" origin="0 -600" align="sv">
+			<StaticImage origin="0 0">
+				<RenderObject2D texture="data/textures/hud/timer_playing.dds"/>
+			</StaticImage>
+
+			<StaticText origin="0 0" name="HUD_Timer" text="XX:XX" font="header_3" textColor="bbebff"/>
+		</Item>
+	</Item>
+
+	<Button name="HUD_Menu" origin="-1150 -580" align="shsv">
+		<RenderObject2D texture="data/textures/hud/menu_normal.dds" scale="1.5" blendMode="normal" color="ffffffb4"/>
+		<OnHover>
+			<RenderObject2D texture="data/textures/hud/menu_hover.dds" scale="1.5"/>
+		</OnHover>
+		<OnClick>
+			<RenderObject2D texture="data/textures/hud/menu_normal.dds" scale="1.5"/>
+			<Action type="TriggerEvent" target="GUI_GAME_HUD_OPEN_INGAME_MENU"/>
+		</OnClick>
+	</Button>
+
+	<Button name="HUD_Undo" origin="1112 -400" align="shsv" tooltip="@menu_hud_undo_ttip" disableTouchInflate="true">
+		<RenderObject2D texture="data/textures/hud/undo_normal.png" scale="1.5" blendMode="normal" color="ffffffb4"/>
+		<OnHover>
+			<RenderObject2D texture="data/textures/hud/undo_hover.png" scale="1.5"/>
+		</OnHover>
+		<OnClick>
+			<RenderObject2D texture="data/textures/hud/undo_normal.png" scale="1.5"/>
+			<Action type="TriggerEvent" target="GUI_GAME_HUD_UNDO"/>
+		</OnClick>
+	</Button>
+
+	<Button name="HUD_ExtraButtons_Expand" origin="1090 597" align="shsv">
+		<RenderObject2D texture="data/textures/hud/hud_trooperlist.dds" color="ffffffdc" scale="0.8"/>
+		<OnHover>
+			<RenderObject2D texture="data/textures/hud/hud_trooperlist_hover.dds"  scale="0.8" />
+		</OnHover>
+		<OnClick>
+			<Action type="Hide" target="HUD_ExtraButtons_Expand"/>
+			<Action type="Show" target="HUD_ExtraButtons"/>
+		</OnClick>
+	</Button>
+	<Button name="HUD_ExtraButtons" origin="1090 597" hidden="true" align="shsv">
+		<RenderObject2D texture="data/textures/hud/hud_trooperlist.dds" color="ffffffdc" flipY="true" scale="0.8" />
+		<OnHover>
+			<RenderObject2D texture="data/textures/hud/hud_trooperlist_hover.dds" flipY="true" scale="0.8"/>
+		</OnHover>
+		<OnClick>
+			<Action type="Hide" target="HUD_ExtraButtons"/>
+		</OnClick>
+		<OnClose>
+			<Action type="Show" target="HUD_ExtraButtons_Expand"/>
+		</OnClose>
+
+		<Item origin="0 -105">
+			<Item name="#ScenarioInfo" origin="0 0" sizeX="500" hidden="false">
+				<Button name="#scenario_extra_info_button" tooltip="@menu_m_briefing_toggle">
+					<RenderObject2D texture="data/textures/hud/pause_info_normal_larger.dds" scale="0.59" color="ffffffb4"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/hud/pause_info_hover_larger.dds" scale="0.59"/>
+						<!-- <Action type="Show" target="#scenario_extra_info"/> -->
+					</OnHover>
+
+					<!--
+					<OnHoverEnd>
+						<Action type="Hide" target="#scenario_extra_info"/>
+					</OnHoverEnd>
+					-->
+					<OnClick>
+						<Action type="Show" target="#scenario_extra_info"/>
+					</OnClick>
+				</Button>
+			</Item>
+
+			<Item name="HUD_Stealth" origin="0 -115">
+				<Button name="HUD_Stealth_ON" tooltip="@menu_game_go_silent_toggle_ttip">
+					<RenderObject2D texture="data/textures/hud/toggle_stealth_large_all_normal.dds" scale="0.655"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/hud/toggle_stealth_large_all_hover.dds" scale="0.655"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/hud/toggle_stealth_large_all_normal.dds" scale="0.655"/>
+						<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_STEALTH"/>
+					</OnClick>
+				</Button>
+				<!--
+				<Button name="HUD_Stealth_OFF" hidden="true" tooltip="">
+					<RenderObject2D texture="data/textures/gui_ingame/waypoints/go_silent_on_normal.dds" scale="1.5"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/gui_ingame/waypoints/go_silent_on_normal.dds" scale="1.5"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/gui_ingame/waypoints/go_silent_on_normal.dds" scale="1.5"/>
+						<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_NVG_ON_OFF"/>
+						<Action type="Hide" target="HUD_NVG_OFF"/>
+						<Action type="Show" target="HUD_NVG_ON"/>
+						<Action type="Hide" target="HUD_ExtraButtons"/>
+					</OnClick>
+				</Button>
+				-->
+			</Item>
+
+			<Item name="HUD_WaitForClear" origin="0 -230">
+				<Button name="HUD_WaitForClear_ON" tooltip="@menu_game_always_wait_toggle_ttip">
+					<RenderObject2D texture="data/textures/hud/toggle_always_wait_large_all_normal.dds" scale="0.655"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/hud/toggle_always_wait_large_all_hover.dds" scale="0.655"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/hud/toggle_always_wait_large_all_normal.dds" scale="0.655"/>
+						<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_WAIT_FOR_CLEAR"/>
+					</OnClick>
+				</Button>
+				<!--
+				<Button name="HUD_Stealth_OFF" hidden="true" tooltip="">
+					<RenderObject2D texture="data/textures/gui_ingame/waypoints/go_silent_on_normal.dds" scale="1.5"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/gui_ingame/waypoints/go_silent_on_normal.dds" scale="1.5"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/gui_ingame/waypoints/go_silent_on_normal.dds" scale="1.5"/>
+						<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_NVG_ON_OFF"/>
+						<Action type="Hide" target="HUD_NVG_OFF"/>
+						<Action type="Show" target="HUD_NVG_ON"/>
+						<Action type="Hide" target="HUD_ExtraButtons"/>
+					</OnClick>
+				</Button>
+				-->
+			</Item>
+
+			<Item name="HUD_NVG" origin="0 -350">
+				<Button name="HUD_NVG_ON" tooltip="@menu_hud_nvg_off">
+					<RenderObject2D texture="data/textures/hud/toggle_nvg_off_normal.dds" scale="1.5" color="ffffffb4"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/hud/toggle_nvg_off_hover.dds" scale="1.5"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/hud/toggle_nvg_off_normal.dds" scale="1.5"/>
+						<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_NVG_ON_OFF"/>
+						<Action type="Hide" target="HUD_NVG_ON"/>
+						<Action type="Show" target="HUD_NVG_OFF"/>
+					</OnClick>
+				</Button>
+				<Button name="HUD_NVG_OFF" hidden="true" tooltip="@menu_hud_nvg_on">
+					<RenderObject2D texture="data/textures/hud/toggle_nvg_on_normal.dds" scale="1.5" color="ffffffb4"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/hud/toggle_nvg_on_hover.dds" scale="1.5"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/hud/toggle_nvg_on_normal.dds" scale="1.5"/>
+						<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_NVG_ON_OFF"/>
+						<Action type="Hide" target="HUD_NVG_OFF"/>
+						<Action type="Show" target="HUD_NVG_ON"/>
+					</OnClick>
+				</Button>
+			</Item>
+
+			<Item name="HUD_SUSSY" origin="0 -480">
+				<Button name="HUD_SUSSY_ON" tooltip="@menu_hud_sussy_on">
+					<RenderObject2D texture="data/textures/hud/toggle_sussy_on_normal.dds" scale="1.5" color="ffffffb4"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/hud/toggle_sussy_on_hover.dds" scale="1.5"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/hud/toggle_sussy_on_normal.dds" scale="1.5"/>
+						<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_SUSSYAREAS_ON_OFF"/>
+						<Action type="Hide" target="HUD_SUSSY_ON"/>
+						<Action type="Show" target="HUD_SUSSY_OFF"/>
+					</OnClick>
+				</Button>
+				<Button name="HUD_SUSSY_OFF" hidden="true" tooltip="@menu_hud_sussy_off">
+					<RenderObject2D texture="data/textures/hud/toggle_sussy_off_normal.dds" scale="1.5" color="ffffffb4"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/hud/toggle_sussy_off_hover.dds" scale="1.5"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/hud/toggle_sussy_off_normal.dds" scale="1.5"/>
+						<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_SUSSYAREAS_ON_OFF"/>
+						<Action type="Hide" target="HUD_SUSSY_OFF"/>
+						<Action type="Show" target="HUD_SUSSY_ON"/>
+					</OnClick>
+				</Button>
+			</Item>
+		</Item>
+	</Button>
+
+	<Item name="HUD_GoCodes" origin="940 -560" align="shsv">
+		<StaticImage origin="-172 0">
+			<RenderObject2D texture="data/textures/hud/go_a_transp.dds" scale="1.5"/>
+		</StaticImage>
+		<Button name="HUD_GoCodeA" origin="-172 0" tooltip="@menu_hud_gocodea_ttip">
+			<RenderObject2D texture="data/textures/hud/go_a_normal.dds" scale="1.5"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/go_a_hover.dds" scale="1.5"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/go_a_normal.dds" scale="1.5"/>
+				<Action type="Hide" target="HUD_GoCodeA"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_GOCODE_A"/>
+			</OnClick>
+
+			<StaticImage origin="0 4" align="b"> <!-- this parent of #gocode_num needs to be here, whether its an image or not -->
+				<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga" scale="1.4" color="211e1d"/>
+				<StaticText name="#gocode_num" text="2" font="header_5" textColor="f0e3cc"/>
+			</StaticImage>
+
+			<StaticImage origin="0 10" name="#auto_on" align="t" hidden="true">
+				<ImageAnim type="rotate"  speed="-0.1"/>
+				<RenderObject2D texture="data/textures/hud/go_codes_auto.dds"/>
+			</StaticImage>
+		</Button>
+
+		<StaticImage origin="-57 0">
+			<RenderObject2D texture="data/textures/hud/go_b_transp.dds" scale="1.5"/>
+		</StaticImage>
+		<Button name="HUD_GoCodeB" origin="-57 0" tooltip="@menu_hud_gocodeb_ttip">
+			<RenderObject2D texture="data/textures/hud/go_b_normal.dds" scale="1.5"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/go_b_hover.dds" scale="1.5"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/go_b_normal.dds" scale="1.5"/>
+				<Action type="Hide" target="HUD_GoCodeB"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_GOCODE_B"/>
+			</OnClick>
+
+			<StaticImage origin="0 4" align="b">
+				<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga" scale="1.4" color="211e1d"/>
+				<StaticText name="#gocode_num" text="2" font="header_5" textColor="f0e3cc"/>
+			</StaticImage>
+
+			<StaticImage origin="0 10" name="#auto_on" align="t" hidden="true">
+				<ImageAnim type="rotate"  speed="-0.1"/>
+				<RenderObject2D texture="data/textures/hud/go_codes_auto.dds"/>
+			</StaticImage>
+		</Button>
+
+		<StaticImage origin="58 0">
+			<RenderObject2D texture="data/textures/hud/go_c_transp.dds" scale="1.5"/>
+		</StaticImage>
+		<Button name="HUD_GoCodeC" origin="58 0" tooltip="@menu_hud_gocodec_ttip">
+			<RenderObject2D texture="data/textures/hud/go_c_normal.dds" scale="1.5"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/go_c_hover.dds" scale="1.5"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/go_c_normal.dds" scale="1.5"/>
+				<Action type="Hide" target="HUD_GoCodeC"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_GOCODE_C"/>
+			</OnClick>
+
+			<StaticImage origin="0 4" align="b">
+				<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga" scale="1.4" color="211e1d"/>
+				<StaticText name="#gocode_num" text="2" font="header_5" textColor="f0e3cc"/>
+			</StaticImage>
+
+			<StaticImage origin="0 10" name="#auto_on" align="t" hidden="true">
+				<ImageAnim type="rotate"  speed="-0.1"/>
+				<RenderObject2D texture="data/textures/hud/go_codes_auto.dds"/>
+			</StaticImage>
+		</Button>
+
+		<StaticImage origin="173 0">
+			<RenderObject2D texture="data/textures/hud/go_d_transp.dds" scale="1.5"/>
+		</StaticImage>
+		<Button name="HUD_GoCodeD" origin="173 0" tooltip="@menu_hud_gocoded_ttip">
+			<RenderObject2D texture="data/textures/hud/go_d_normal.dds" scale="1.5"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/go_d_hover.dds" scale="1.5"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/go_d_normal.dds" scale="1.5"/>
+				<Action type="Hide" target="HUD_GoCodeD"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_GOCODE_D"/>
+			</OnClick>
+
+			<StaticImage origin="0 4" align="b">
+				<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga" scale="1.4" color="211e1d"/>
+				<StaticText name="#gocode_num" text="2" font="header_5" textColor="f0e3cc"/>
+			</StaticImage>
+
+			<StaticImage origin="0 10" name="#auto_on" align="t" hidden="true">
+				<ImageAnim type="rotate"  speed="-0.1"/>
+				<RenderObject2D texture="data/textures/hud/go_codes_auto.dds"/>
+			</StaticImage>
+		</Button>
+	</Item>
+
+	<Button name="HUD_Sniper" origin="-960 -470" align="shsv" tooltip="@menu_hud_sniperfire_ttip">
+		<RenderObject2D texture="data/textures/hud/sniper_normal.dds" scale="1.8" blendMode="normal" color="ffffffb4"/>
+		<OnHover>
+			<RenderObject2D texture="data/textures/hud/sniper_hover.dds" scale="1.8"/>
+		</OnHover>
+		<OnClick>
+			<RenderObject2D texture="data/textures/hud/sniper_normal.dds" scale="1.8"/>
+			<Action type="TriggerEvent" target="GUI_GAME_HUD_SNIPER"/>
+		</OnClick>
+	</Button>
+
+	<Button name="HUD_Fire" origin="-730 -550" align="shsv" tooltip="@menu_hud_sniperfire_ttip">
+		<RenderObject2D texture="data/textures/gui_ingame/fire_normal_large.dds" scale="1.2" blendMode="normal" color="ffffffb4"/>
+		<OnHover>
+			<RenderObject2D texture="data/textures/gui_ingame/fire_hover_large.dds" scale="1.2"/>
+		</OnHover>
+		<OnClick>
+			<RenderObject2D texture="data/textures/gui_ingame/fire_normal_large.dds" scale="1.2"/>
+			<Action type="TriggerEvent" target="GUI_GAME_HUD_FIRE_STEALTH"/>
+		</OnClick>
+	</Button>
+</Item>
+
+<Item name="HUD_Replay" origin="0 -610" align="sv" hidden="true">
+	<OnOpen>
+		<Action type="Show" target="HUD_Replay_Full"/>
+		<Action type="Hide" target="HUD_Replay_Hidden"/>
+	</OnOpen>
+
+	<Button name="HUD_Replay_Hidden" origin="-1000 30" align="sh" tooltip="@menu_hud_rpl_show">
+		<RenderObject2D texture="data/textures/hud/replay/hide_hud.dds" flipY="true" scale="1.5"/>
+		<OnHover>
+			<RenderObject2D texture="data/textures/hud/replay/hide_hud_hover.dds" flipY="true" scale="1.5"/>
+		</OnHover>
+		<OnClick>
+			<RenderObject2D texture="data/textures/hud/replay/hide_hud_hover.dds" scale="1.2" flipY="true"/>
+			<Action type="Show" target="HUD_Replay_Full"/>
+			<Action type="Hide" target="HUD_Replay_Hidden"/>
+		</OnClick>
+	</Button>
+
+	<Item name="HUD_Replay_Full" origin="0 30">
+		<Item name="progress_bar" align="b" origin="0 140">
+			<StaticImage name="stroke">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1808" sizeY="32" color="40392b80"/>
+			</StaticImage>
+
+			<StaticImage name="HUD_Replay_ProgressBar">
+				<RenderObject2D texture="data/textures/gui/square.tga"  sizeX="1800" sizeY="24" color="211e1dcc"/>
+				<OnCursorDown>
+					<Action type="TriggerEvent" target="GUI_GAME_REPLAY_HUD_JUMP_TO"/>
+				</OnCursorDown>
+				<OnDrag>
+					<Action type="TriggerEvent" target="GUI_GAME_REPLAY_HUD_JUMP_TO_DRAG"/>
+				</OnDrag>
+				<OnCursorMove>
+					<Action type="TriggerEvent" target="GUI_GAME_REPLAY_HUD_PROGRESS_HOVER"/>
+				</OnCursorMove>
+				<StaticImage name="#bar_element">
+					<RenderObject2D texture="data/textures/gui/square.tga"  sizeX="1" sizeY="24" color="f0e3cc"/>
+				</StaticImage>
+			</StaticImage>
+		</Item>
+
+		<Button origin="-1000 0" align="sh" tooltip="@menu_hud_rpl_hide">
+			<RenderObject2D texture="data/textures/hud/replay/hide_hud.dds" flipY="false" scale="1.5"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/replay/hide_hud_hover.dds" flipY="false" scale="1.5"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/replay/hide_hud_hover.dds" scale="1.2" flipY="false"/>
+				<Action type="Hide" target="HUD_Replay_Full"/>
+				<Action type="Show" target="HUD_Replay_Hidden"/>
+			</OnClick>
+		</Button>
+
+		<StaticImage origin="-350 0">
+			<RenderObject2D texture="data/textures/hud/replay/play_capsule.dds" scale="1.5"/>
+
+			<Button origin="6 0" align="l" tooltip="@menu_hud_rpl_rewind_ttip">
+				<RenderObject2D texture="data/textures/hud/replay/skip_end.dds" flipX="true" scale="1.5"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/hud/replay/skip_end_hover.dds" flipX="true" scale="1.5"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/hud/replay/skip_end.dds" flipX="true"/>
+					<Action type="TriggerEvent" target="GUI_GAME_REPLAY_HUD_REWIND"/>
+				</OnClick>
+			</Button>
+
+			<Button origin="-6 0" align="r" tooltip="@menu_hud_rpl_fwd_ttip">
+				<RenderObject2D texture="data/textures/hud/replay/skip_end.dds" scale="1.5"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/hud/replay/skip_end_hover.dds" scale="1.5"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/hud/replay/skip_end.dds" scale="1.5"/>
+					<Action type="TriggerEvent" target="GUI_GAME_REPLAY_HUD_JUMP_FWD"/>
+				</OnClick>
+			</Button>
+		</StaticImage>
+
+		<Button name="HUD_Paused" origin="-350 0">
+			<RenderObject2D texture="data/textures/hud/play_normal.dds" scale="0.61"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/play_hover.dds" scale="0.61"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/play_normal.dds" scale="0.61"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_PLAY_PAUSE"/>
+			</OnClick>
+
+			<StaticImage origin="350 0">
+				<RenderObject2D texture="data/textures/hud/timer_paused.dds"/>
+			</StaticImage>
+
+			<StaticText origin="350 0" name="HUD_Timer" text="XX:XX" font="header_3" textColor="ffa203"/>
+		</Button>
+
+		<Button name="HUD_Playing" origin="-350 0">
+			<RenderObject2D texture="data/textures/hud/pause_normal.dds" scale="0.61"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/pause_hover.dds" scale="0.61"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/pause_normal.dds" scale="0.61"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_PLAY_PAUSE"/>
+			</OnClick>
+
+			<StaticImage origin="350 0">
+				<RenderObject2D texture="data/textures/hud/timer_playing.dds"/>
+			</StaticImage>
+
+			<StaticText origin="350 0" name="HUD_Timer" text="XX:XX" font="header_3" textColor="bbebff"/>
+		</Button>
+
+		<StaticImage origin="300 0">
+			<RenderObject2D texture="data/textures/hud/replay/playspeed_capsule.dds" scale="1.5"/>
+
+			<Button origin="8 0" align="l">
+				<RenderObject2D texture="data/textures/hud/replay/playspeed_minus.dds" scale="1.5"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/hud/replay/playspeed_minus_hover.dds" scale="1.5"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/hud/replay/playspeed_minus.dds" scale="1.5"/>
+					<Action type="TriggerEvent" target="GUI_GAME_REPLAY_HUD_SLOWER"/>
+				</OnClick>
+			</Button>
+
+			<Button origin="-8 0" align="r">
+				<RenderObject2D texture="data/textures/hud/replay/playspeed_plus.dds" scale="1.5"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/hud/replay/playspeed_plus_hover.dds" scale="1.5"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/hud/replay/playspeed_plus.dds" scale="1.5"/>
+					<Action type="TriggerEvent" target="GUI_GAME_REPLAY_HUD_FASTER"/>
+				</OnClick>
+			</Button>
+			<StaticText origin="0 0" name="HUD_Replay_Speed" text="x1" font="header_3" textColor="f0e3cc"/>
+		</StaticImage>
+
+		<Button origin="500 0" tooltip="@menu_hud_rpl_toggle_cinematic">
+			<RenderObject2D texture="data/textures/hud/replay/hide_ui.dds" scale="1.5"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/replay/hide_ui_hover.dds" scale="1.5"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/replay/hide_ui.dds" scale="1.5"/>
+				<Action type="TriggerEvent" target="GUI_GAME_REPLAY_TOGGLE_CINEMATIC_MODE"/>
+			</OnClick>
+		</Button>
+
+		<Item name="HUD_NVG" origin="625 0" >
+			<Button name="HUD_NVG_ON" tooltip="@menu_hud_nvg_off">
+				<RenderObject2D texture="data/textures/hud/toggle_nvg_off_normal.dds" scale="1.5"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/hud/toggle_nvg_off_hover.dds" scale="1.5"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/hud/toggle_nvg_off_normal.dds" scale="1.5"/>
+					<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_NVG_ON_OFF"/>
+					<Action type="Hide" target="HUD_NVG_ON"/>
+					<Action type="Show" target="HUD_NVG_OFF"/>
+				</OnClick>
+			</Button>
+			<Button name="HUD_NVG_OFF" hidden="true" tooltip="@menu_hud_nvg_on">
+				<RenderObject2D texture="data/textures/hud/toggle_nvg_on_normal.dds" scale="1.5"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/hud/toggle_nvg_on_hover.dds" scale="1.5"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/hud/toggle_nvg_on_normal.dds" scale="1.5"/>
+					<Action type="TriggerEvent" target="GUI_GAME_HUD_TOGGLE_NVG_ON_OFF"/>
+					<Action type="Hide" target="HUD_NVG_OFF"/>
+					<Action type="Show" target="HUD_NVG_ON"/>
+				</OnClick>
+			</Button>
+		</Item>
+
+		<Button origin="750 0">
+			<RenderObject2D texture="data/textures/hud/menu_normal.dds" scale="1.5"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/hud/menu_hover.dds" scale="1.5"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/hud/menu_normal.dds" scale="1.5"/>
+				<Action type="TriggerEvent" target="GUI_GAME_HUD_OPEN_INGAME_MENU"/>
+			</OnClick>
+		</Button>
+	</Item>
+</Item>
+
+<Item name="AttackInfo" hidden="true">
+	<StaticImage name="AttackInfo" origin="0 -220" sizeX="430" sizeY="400">
+		<RenderObject2D texture="data/textures/gui/menu_pause_black.tga" color="ffffffc8" sizeX="450" sizeY="400"/>
+
+		<StaticText name="weapon" text="weapon" font="paragraph_3" align="lt" origin="0 0" textColor="fffff3"/>
+		<StaticText name="ammo" text="ammo" font="paragraph_3" align="lt" origin="0 -25" textColor="fffff3"/>
+		<StaticText name="scope" text="scope" font="paragraph_3" align="lt" origin="0 -50" textColor="fffff3"/>
+
+		<StaticText text="------------------------------------------------------------------------" font="paragraph_3" align="lt" origin="0 -75" textColor="fab903"/>
+		<StaticText name="readyTime" text="readyTime" font="paragraph_3" align="lt" origin="0 -100" textColor="fab903"/>
+		<StaticText name="changeInTime" text="changeInTime" font="paragraph_3" align="lt" origin="0 -125" textColor="fab903"/>
+		<StaticText name="reloadTime" text="reloadTime" font="paragraph_3" align="lt" origin="0 -150" textColor="fab903"/>
+
+		<Item origin="0 -225" aligb="lt" sizeX="430" sizeY="400">
+			<StaticText text="------------------------------------------------------------------------" font="paragraph_3" align="lt" origin="0 50" textColor="fab903"/>
+			<StaticText name="attacktype" text="attack type" font="paragraph_3" align="lt" origin="0 25" textColor="fff903"/>
+			<StaticText name="accuracy" origin="0 0" text="txt" font="paragraph_3" align="lt" textColor="fab903"/>
+			<StaticText name="damage" origin="0 -25" text="txt" font="paragraph_3" align="lt" textColor="fab903"/>
+			<StaticText name="crit" origin="0 -50" text="txt" font="paragraph_3" align="lt" textColor="fab903"/>
+			<StaticText name="ap" origin="0 -75" text="txt" font="paragraph_3" align="lt" textColor="fab903"/>
+			<StaticText name="aimTime" origin="0 -100" text="txt" font="paragraph_3" align="lt" textColor="fab903"/>
+			<StaticText name="rps" origin="0 -125" text="txt" font="paragraph_3" align="lt" textColor="fab903"/>
+		</Item>
+	</StaticImage>
+</Item>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////////// -->
+
+<!-- executioner countdowns -->
+<Item hidden="true">
+	<OnOpen>
+		<Action type="MoveToBackground" target="this"/>
+	</OnOpen>
+
+	<!-- this gets cloned for every live executioner and placed in the parent-->
+	<Item name="#HUD_Countdown_Tooltip" origin="0 0" hidden="true">
+		<StaticImage origin="113 0">
+			<RenderObject2D texture="data/textures/gui/tooltip/hud_countdown_bg.tga" scale="1.6"/>
+			<StaticText name="#Timer" origin="8 0" text="00:00" align="c" font="header_5" textColor="cc3314"/>
+		</StaticImage>
+	</Item>
+</Item>
+
+<!-- voicelines -->
+<!-- CRB: hid this since I just use it for debugging -->
+<Item hidden="true">
+	<Item>
+		<Item name="#HUD_Voiceline_Tooltip" origin="0 0" hidden="true">
+			<StaticImage origin="0 0" align="l">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeY="20" color="0c0b0bbf"/>
+				<StaticText name="#Text" origin="0 0" text="00:00" align="c" font="header_5" textColor="cc3314" />
+			</StaticImage>
+		</Item>
+	</Item>
+</Item>
+
+<Item name="HUD_Human_Tooltip" origin="0 0" hidden="true">
+	<OnOpen>
+		<Action type="SetForeground" target="this"/>
+	</OnOpen>
+
+	<!-- colors for #NameHeader, #TeamColorMarker and #Inv_UtilityX. Must type name of humans, otherwise the previously set color will be used. -->
+	<StaticText name="GoodGuy" hidden="true" textColor="144355" />
+	<StaticText name="BadGuy" hidden="true" textColor="55221f" />
+	<StaticText name="Hostage" hidden="true" textColor="34393f" />
+	<StaticText name="Civilian" hidden="true" textColor="34393f" />
+	<StaticText name="#QuantityDefault" hidden="true" textColor="efe2ca" />
+	<StaticText name="#QuantityBad" hidden="true" textColor="f01e00" />
+
+	<StaticImage name="#NameHeader" origin="50 0" align="l">
+		<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_nameplate.tga" color="144355" blendMode="normal" sizeX="440" sizeY="55"/>
+
+		<StaticImage name="#PortraitBackground" origin="-86 0" align="lt">
+			<RenderObject2D texture="data/textures/gui/deploy/deploy_trooperbackground_01.tga"/> <!-- troops portraits don't have this, so add it, even though it's redundant for the others -->
+
+			<StaticImage name="#Portrait">
+				<RenderObject2D texture="data/textures/portraits/ranger1.dds"/>
+
+				<StaticImage name="#InjuryCircle1">
+					<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_injuredcircle.dds" color="f9ab03"/>
+				</StaticImage>
+				<StaticImage name="#InjuryCircle2">
+					<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_injuredcircle.dds" color="f93703"/>
+				</StaticImage>
+
+				<StaticImage name="#TeamColorMarker">
+					<RenderObject2D texture="data/textures/gui/tooltip/tooltip_circle.dds"/>
+				</StaticImage>
+
+				<StaticImage name="#ClassIcon" origin="30 -8" align="b">
+					<RenderObject2D texture="data/textures/gui/deploy/class_icon_marksman.dds" />
+				</StaticImage>
+			</StaticImage>
+		</StaticImage>
+
+		<StaticImage name="#RankIcon" origin="6 0" align="l">
+			<RenderObject2D texture="data/textures/gui/customization/trooper_rank_01.dds" scaleX="0.4" scaleY="0.4"/>
+
+		</StaticImage>
+
+		<!--
+			NOTE: The positioning for each #Inv element is changed in code, depending if it's visible or not.
+			We go through them from top to bottom. If one is visible, it will be made as a child to the one above it. This way they will be aligned one below the other, in the order of appearance.
+		-->
+
+		<!-- shows up if we have utility items, everything below will become its children -->
+		<StaticImage name="#InvUtilityHeader" origin="0 -50" align="lb">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="50" color="49443c" blendMode="normal"/>
+
+			<StaticText name="#Injury1" origin="-10 -1" text="@game_injured" align="r" font="header_5" textColor="ffa300ff"/>
+			<StaticText name="#Injury2" origin="-10 -1" text="@game_injured" align="r" font="header_5" textColor="f01e00ff"/>
+			<StaticText name="#Injury3" origin="-10 -1" text="@game_incapacitated" align="r" font="header_5" textColor="f01e00ff"/>
+			<StaticText name="#Fatigue" origin="-10 -1" text="@game_fatigued" hidden="true" align="r" font="header_5" textColor="ffa300ff"/>
+			<StaticText name="#Dead" 	origin="-10 -1" text="@game_endscreen_stats_killed" hidden="true" align="r" font="header_5" textColor="f01e00ff"/>
+
+			 <!--
+			<StaticText name="#Dead" origin="-10 0" text="DEAD" align="r" font="header_5" textColor="ff2525ff" hidden="true"/>
+			-->
+		</StaticImage>
+
+		<!-- shows up if we have a tooltip, everything below will become its children -->
+		<StaticImage name="#InvTooltip" origin="0 -250" align="lb">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="250" color="211e1dfa" blendMode="normal"/>
+			<StaticText name="#Tooltip" origin="0 0" text="Tooltip" wordWrap="true" align="c" font="paragraph_3" textColor="efe2ca" hidden="false"/>
+		</StaticImage>
+
+		<StaticImage name="#InvUnarmed" origin="0 -200" align="lb">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="200" color="211e1dfa" blendMode="normal"/>
+			<StaticText origin="0 0" text="@game_unarmed" wordWrap="true" align="c" font="paragraph_3" textColor="efe2ca" hidden="false"/>
+		</StaticImage>
+
+		<StaticImage name="#InvWeapon0" origin="0 -200" align="lb">
+
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="200" color="211e1dfa" blendMode="normal"/>
+			<StaticText name="#Tooltip" origin="0 0" text="Tooltip" wordWrap="true" align="c" font="paragraph_3" textColor="efe2ca" hidden="true"/>
+			<Item origin="0 30" align="i">
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_bgcircle.tga" color="080808c8" blendMode="normal" sizeX="88" sizeY="88"/>
+					<StaticImage name="#Inv_Selection">
+						<RenderObject2D texture="data/textures/gui/tooltip/tooltip_circle.dds" color="ffffff50"/>
+					</StaticImage>
+				</StaticImage>
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/models/weapons/mk20_ssr_ui.dds" scaleX="0.45" scaleY="0.45"/>
+				</StaticImage>
+				<StaticText name="#Quantity" origin="64 16" text="27/32" align="b" font="paragraph_3" textColor="efe2ca"/>
+			</Item>
+
+			<Item name="#scopeattach" align="rt" origin="-40 -25"> <!-- scope always shows up, so keep first -->
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/models/weapons/attachments/acog_4x_ui_small.dds" blendMode="none" scaleX="0.8" scaleY="0.8"/>
+				</StaticImage>
+			</Item>
+			<Item name="#muzzleattach" align="rt" origin="-40 -60">
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/models/weapons/attachments/silencer_none.dds" blendMode="none" scaleX="0.8" scaleY="0.8"/>
+				</StaticImage>
+			</Item>
+
+			<StaticImage name="footer" origin="0 0" align="lb">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="50" color="080808d6" blendMode="normal"/>
+				<StaticText name="#Name" origin="0 0" text="Weapon name long dong" wordWrap="true" align="b" font="paragraph_3" textColor="efe2ca"/>
+			</StaticImage>
+		</StaticImage>
+
+		<!-- shows up if we have a weapon, everything below will become its children -->
+		<StaticImage name="#InvWeapon1" origin="0 -170" align="lb">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="170" color="211e1dfa" blendMode="normal"/>
+			<Item origin="0 30" align="i">
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_bgcircle.tga" color="080808c8" blendMode="normal" sizeX="88" sizeY="88"/>
+					<StaticImage name="#Inv_Selection">
+						<RenderObject2D texture="data/textures/gui/tooltip/tooltip_circle.dds" color="ffffff50"/>
+					</StaticImage>
+				</StaticImage>
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/models/weapons/tss4_ui.dds" scaleX="0.45" scaleY="0.45"/>
+				</StaticImage>
+				<StaticText name="#Quantity" origin="64 16" text="27/32" align="b" font="paragraph_3" textColor="efe2ca"/>
+			</Item>
+
+			<Item name="#scopeattach" align="rt" origin="-40 -25"> <!-- scope always shows up, so keep first -->
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/models/weapons/attachments/acog_4x_ui_small.dds" blendMode="none" scaleX="0.8" scaleY="0.8"/>
+				</StaticImage>
+			</Item>
+			<Item name="#muzzleattach" align="rt" origin="-40 -60">
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/models/weapons/attachments/silencer_none.dds" blendMode="none" scaleX="0.8" scaleY="0.8"/>
+				</StaticImage>
+			</Item>
+
+			<StaticImage name="footer" origin="0 0" align="lb">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="50" color="080808d6" blendMode="normal"/>
+				<StaticText name="#Name" origin="0 0" text="Weapon name long dong" wordWrap="true" align="b" font="paragraph_3" textColor="efe2ca"/>
+			</StaticImage>
+		</StaticImage>
+
+		<!-- shows up if we have another weapon, everything below will become its children -->
+		<StaticImage name="#InvArmorHelmet" origin="0 -120" align="lb" hidden="true">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="120" color="211e1dfa" blendMode="normal"/>
+			<Item name="Helmet" origin="-70 0">
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_bgcircle.tga" color="080808c8" blendMode="normal" sizeX="88" sizeY="88"/>
+				</StaticImage>
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/models/humans/attachments/mandible_helmet_ui.dds" scaleX="0.45" scaleY="0.45"/>
+				</StaticImage>
+
+				<Item name="HelmetNVG" origin="60 26">
+					<!--
+					<StaticImage>
+						<RenderObject2D texture="data/textures/gui/customization/mod_large_normal.dds" scaleX="0.6" scaleY="0.6" blendMode="none"/>
+					</StaticImage>
+					-->
+					<StaticImage name="#Icon">
+						<RenderObject2D texture="data/models/humans/attachments/nvg_01_ui_small.dds" scaleX="0.6" scaleY="0.6" blendMode="normal"/>
+					</StaticImage>
+				</Item>
+			</Item>
+			<Item name="Armor" origin="70 0">
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_bgcircle.tga" color="080808c8" blendMode="normal" sizeX="88" sizeY="88"/>
+				</StaticImage>
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/models/equipment/armor_basic_ui.dds" scaleX="0.45" scaleY="0.45"/>
+				</StaticImage>
+			</Item>
+		</StaticImage>
+
+		<!-- shows up in campaign, when injured, everything below will become its children -->
+		<StaticImage name="#InvInjuryStatus" origin="0 -200" align="lb" hidden="false">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="200" color="211e1dfa" blendMode="normal"/>
+
+			<Item align="i" name="#InvInjuryStatus_Dead" hidden="true">
+				<StaticImage name="header" origin="0 0" align="lt">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="5" color="f01e00e6" blendMode="normal"/>
+				</StaticImage>
+				<StaticText origin="0 0" align="c" text="@menu_hud_KIA" wordWrap="true" font="paragraph_3" textColor="f0e3cc"/>
+			</Item>
+
+			<Item align="i" name="#InvInjuryStatus_Fatigued" hidden="true">
+				<StaticImage name="header" origin="0 0" align="lt">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="5" color="ffa300e6" blendMode="normal"/>
+				</StaticImage>
+				<StaticText origin="0 0" align="c" text="@menu_hud_fatigued" wordWrap="true" font="paragraph_3" textColor="f0e3cc"/>
+			</Item>
+
+			<Item sizeX="440" sizeY="180" name="#InvInjuryStatus3" hidden="true">
+				<StaticImage name="header" origin="0 0" align="lt">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="5" color="f01e00e6" blendMode="normal"/>
+					<StaticImage origin="-18 0" align="l">
+						<RenderObject2D texture="data/textures/gui/campaign/campaign_injury_timer_3day.dds"/>
+					</StaticImage>
+				</StaticImage>
+				<StaticText origin="0 -8" align="tc" text="@menu_hud_injury_unavailable" wordWrap="true" font="paragraph_3" textColor="f0e3cc"/>
+				<StaticText origin="0 8" align="bc" name="#InvInjuryHealCountdown" text="@menu_hud_injury_heal_in_num_days" wordWrap="true" font="paragraph_3" textColor="f0e3cc" hidden="false"/>
+			</Item>
+
+			<Item sizeX="440" sizeY="180" name="#InvInjuryStatus2" hidden="true">
+				<StaticImage name="header" origin="0 0" align="lt">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="5" color="ffa300e6" blendMode="normal"/>
+					<StaticImage origin="-18 0" align="l">
+						<RenderObject2D texture="data/textures/gui/campaign/campaign_injury_timer_2day.dds"/>
+					</StaticImage>
+				</StaticImage>
+				<StaticText origin="0 -8" align="tc" text="@menu_hud_injury_available" wordWrap="true" font="paragraph_3" textColor="f0e3cc"/>
+				<StaticText origin="0 8" align="bc" name="#InvInjuryHealCountdown" text="@menu_hud_injury_heal_in_num_days" wordWrap="true" font="paragraph_3" textColor="f0e3cc"/>
+			</Item>
+
+			<Item sizeX="440" sizeY="180" name="#InvInjuryStatus1" hidden="true">
+				<StaticImage name="header" origin="0 0" align="lt">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="5" color="ffa300e6" blendMode="normal"/>
+					<StaticImage origin="-18 0" align="l">
+						<RenderObject2D texture="data/textures/gui/campaign/campaign_injury_timer_1day.dds"/>
+					</StaticImage>
+				</StaticImage>
+				<StaticText origin="0 -8" align="tc" text="@menu_hud_injury_available" wordWrap="true" font="paragraph_3" textColor="f0e3cc"/>
+				<StaticText origin="0 8" align="bc" name="#InvInjuryHealCountdown" text="@menu_hud_injury_heal_in_num_days" wordWrap="true" font="paragraph_3" textColor="f0e3cc"/>
+			</Item>
+
+		</StaticImage>
+
+		<!--
+			NOTE: This origin is relative to the edge of the RankIcon above.
+			It's here so that it shows up on top of the weapons if the name needs to wrap around.
+		-->
+		<StaticText name="#Name" origin="6 -2" text="Pintea Haiducul" align="lt" wordWrap="true" font="header_5" textColor="efe2ca"/>
+
+		<!--
+			Slots for utility pouches 1/2 and support gear. they will be filled as available, from left to right.
+			If these are visible, they will make Header to be visible as well, acting like children to it. They are here (last in the list) because they must show up on top of the other items. Their parent is not changed from code.
+		-->
+		<Item align="i" origin="0 -48">
+			<StaticImage name="#Inv_Utility3" origin="184 0" align="lt">
+				<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_bgpouches.tga" color="49443c" blendMode="normal"/>
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/textures/gui_ingame/waypoints/charge_breach_path.dds"/>
+					<StaticText name="#Quantity" origin="4 -5" text="3" align="rb" font="paragraph_3" textColor="efe2ca"/>
+				</StaticImage>
+			</StaticImage>
+			<StaticImage name="#Inv_Utility2" origin="122 0" align="lt">
+				<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_bgpouches.tga" color="49443c" blendMode="normal"/>
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/textures/gui_ingame/waypoints/charge_breach_path.dds"/>
+					<StaticText name="#Quantity" origin="45 -5" text="3" align="lb" font="paragraph_3" textColor="efe2ca"/>
+				</StaticImage>
+			</StaticImage>
+			<StaticImage name="#Inv_Utility1" origin="60 0" align="lt">
+					<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_bgpouches.tga" color="49443c" blendMode="normal"/>
+					<StaticImage name="#Icon">
+						<RenderObject2D texture="data/textures/gui_ingame/waypoints/charge_breach_path.dds"/>
+						<StaticText name="#Quantity" origin="45 -5" text="3" align="lb" font="paragraph_3" textColor="efe2ca"/>
+					</StaticImage>
+			</StaticImage>
+			<StaticImage name="#Inv_Utility0" origin="-2 0" align="lt">
+				<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_bgpouches.tga" color="49443c" blendMode="normal"/>
+				<StaticImage name="#Icon">
+					<RenderObject2D texture="data/textures/gui_ingame/waypoints/charge_breach_path.dds"/>
+					<StaticText name="#Quantity" origin="45 -5" text="3" align="lb" font="paragraph_3" textColor="efe2ca"/>
+				</StaticImage>
+			</StaticImage>
+		</Item>
+
+		<!-- buffs/debuff bar -->
+		<StaticImage name="#InvBuffs" origin="0 -50" align="lb" hidden="true">
+			<!-- 080808d6  211e1dfa f01e00e6 f0e3cc-->
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="50" color="080808d6" blendMode="normal"/>
+			<StaticImage name="header" origin="0 -4" align="t">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="440" sizeY="4" color="f0e3cc" blendMode="normal"/>
+			</StaticImage>
+			<StaticText name="#BuffText" origin="0 -4" align="c" text="Scared Shittless Test" wordWrap="true" font="paragraph_3" textColor="f0e3cc"/>
+		</StaticImage>
+
+	</StaticImage>
+</Item>
+
+<Item name="HUD_Troop_Profile" origin="0 0" sizeX="330" sizeY="110" hidden="true">
+	<!-- Interaction -->
+	<Item name="#isHovered" hidden="true"/>
+	<OnHover>
+		<Action type="Show" target="#isHovered"/>
+
+	</OnHover>
+	<OnHoverEnd>
+		<Action type="Hide" target="#isHovered"/>
+
+	</OnHoverEnd>
+	<OnCursorDown>
+		<Action type="TriggerEvent" target="GUI_GAME_HUD_PROFILE_SELECT"/>
+	</OnCursorDown>
+	<OnRClickDown>
+		<Action type="TriggerEvent" target="GUI_GAME_HUD_PROFILE_OPEN_WAYPOINTS_MENU"/>
+	</OnRClickDown>
+	<OnScrollDown>
+		<Action type="TriggerEvent" target="GUI_GAME_HUD_PROFILE_SCROLL" iParam="1"/>
+	</OnScrollDown>
+	<OnScrollUp>
+		<Action type="TriggerEvent" target="GUI_GAME_HUD_PROFILE_SCROLL" iParam="0"/>
+	</OnScrollUp>
+
+	<!-- Visuals -->
+	<!-- 4px border, 8px between rows -->
+	<!-- Trooper blue color="144355" -->
+	<StaticImage origin="0 0" align="r">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="300" sizeY="110" color="0f0f0f8f"/>
+	</StaticImage>
+
+	<!--
+	<StaticImage origin="30 0" align="l">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="30" sizeY="80" color="efe2ca1f"/>
+	</StaticImage>
+	-->
+	<Item name="#TooltipHook" origin="-46 28" align="r" />
+
+	<StaticImage name="#VoiceIcon" origin="52 0" align="r" sizeX="48" sizeY="70" clipChildren="true">
+		<StaticImage origin="0 0" align="r">
+			<RenderObject2D texture="data/textures/fx/radio_waves.tga" scaleX="1.06" scaleY="1.06">
+				<TextureAnimation frameWidth="120" frameHeight="96" startFrame="0" endFrame="9" animationTimeMS="500" numLoops="-1"/>
+			</RenderObject2D>
+		</StaticImage>
+		<!-- <StaticImage> -->
+			<!-- <RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="32" color="0c0b0bbf"/> -->
+		<!-- </StaticImage> -->
+	</StaticImage>
+
+	<StaticImage name="TeamColorBase" origin="0 0" align="rt">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="290" sizeY="50" color="efe2ca1f" />
+	</StaticImage>
+	<StaticImage name="#TeamColorMarker2" origin="0 0" align="rt">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="290" sizeY="50" color="efe2ca1f" blendMode="overlay"/>
+	</StaticImage>
+
+
+	<Item name="#Weapon" origin="0 0" align="r" sizeX="300" sizeY="110">
+		<StaticImage origin="0 0" align="rt" hidden="true">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="200" sizeY="32" color="080808d6" blendMode="normal"/>
+		</StaticImage>
+		<StaticImage name="#Icon" origin="0 8" align="b">
+			<RenderObject2D texture="data/models/weapons/mk20_ssr_ui.dds" scaleX="0.35" scaleY="0.35"/>
+		</StaticImage>
+		<StaticText name="#Quantity" origin="-4 -10" align="rb" text="27/32"  font="paragraph_3" textColor="efe2ca"/>
+		<StaticText name="#WeaponName" origin="-4 0" align="rb" text="Weapon name long dong" font="paragraph_3" textColor="efe2ca" hidden="true"/>
+	</Item>
+
+	<StaticImage name="#NameHeader" origin="0 0" align="rt">
+		<!-- <RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_nameplate.tga" color="144355" blendMode="normal"/> -->
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="290" sizeY="50" color="080808d6" blendMode="normal"/>
+
+		<StaticImage name="#RankIcon" origin="-6 0" align="r">
+			<RenderObject2D texture="data/textures/gui/customization/trooper_rank_01.dds" scaleX="0.4" scaleY="0.4"/>
+		</StaticImage>
+	</StaticImage>
+
+
+<!--
+	<StaticImage name="#HoverCircle" origin="0 0" align="r" hidden="false">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="300" sizeY="110" color="2b2a29" blendMode="add"/>
+			<StaticImage align="l" origin="-65 5">
+				<RenderObject2D texture="data/textures/gui_ingame/selection_normal.dds" sizeX="171" sizeY="171" color="ffffffff" blendMode="normal" />
+				<ImageAnim type="rotate" speed="0.1"/>
+			</StaticImage>
+	</StaticImage>
+-->
+
+
+	<StaticImage name="#PortraitBackground" origin="0 0" align="lt">
+		<RenderObject2D texture="data/textures/gui/deploy/deploy_trooperbackground_01.tga" sizeX="100" sizeY="100" /> <!-- troops portraits don't have this, so add it, even though it's redundant for the others -->
+
+		<StaticImage name="#Portrait" >
+			<RenderObject2D texture="data/textures/portraits/ranger1.dds" sizeX="100" sizeY="100" />
+
+			<StaticImage name="#InjuryCircle1">
+				<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_injuredcircle.dds" color="f9ab03" sizeX="100" sizeY="100" />
+			</StaticImage>
+			<StaticImage name="#InjuryCircle2">
+				<RenderObject2D texture="data/textures/gui/tooltip/hud_tooltip_injuredcircle.dds" color="f93703" sizeX="100" sizeY="100" />
+			</StaticImage>
+
+			<StaticImage name="#InjuryDead" origin="0 0" align="c" hidden="true">
+				<StaticImage name="kia_darken" align="l" origin="0 0" >
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="290" sizeY="100" color="2f0808d6" />
+				</StaticImage>
+				<StaticImage name="kia_darken" align="c" origin="0 0" >
+					<RenderObject2D texture="data/textures/gui/deploy/deploy_trooperbackground_01.tga" sizeX="100" sizeY="100" color="ff0003e6"/>
+				</StaticImage>
+				<StaticImage name="kia_circle" align="c" origin="0 0" >
+					<RenderObject2D texture="data/textures/gui/deploy/deploy_injured_heavy.dds" sizeX="100" sizeY="100" color="a40600b3"/>
+				</StaticImage>
+				<StaticImage name="kia_icon" align="c" origin="0 2" >
+					<RenderObject2D texture="data/textures/gui/deploy/deploy_kia.dds" color="a40600b3"/>
+				</StaticImage>
+				<StaticText align="b" origin="150 -52" text="@game_endscreen_stats_killed" font="paragraph_3" textColor="a40600b3" hidden="false"/>
+				<!-- <StaticImage > -->
+					<!-- <RenderObject2D texture="data/textures/gui_ingame/selection_highlight.dds" sizeX="48" sizeY="48" color="0f0f0fff" blendMode="normal_premultiplied_alpha"/> -->
+				<!-- </StaticImage> -->
+			</StaticImage>
+
+			<StaticImage name="#InjuryIncapacitated" origin="42 0" align="l" hidden="true">
+				<StaticImage align="l" origin="0 0" >
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="290" sizeY="100" color="211e1dd6" />
+				</StaticImage>
+				<StaticImage align="c" origin="0 0" >
+					<RenderObject2D texture="data/textures/gui/deploy/deploy_trooperbackground_01.tga" sizeX="78" sizeY="78" color="211e1de6"/>
+				</StaticImage>
+				<StaticImage align="c" origin="0 0" >
+					<RenderObject2D texture="data/textures/gui/deploy/deploy_injured_heavy.dds" sizeX="78" sizeY="78" color="928a7cb3"/>
+				</StaticImage>
+				<StaticImage name="incapacitated_icon" align="c" origin="0 2" >
+					<RenderObject2D texture="data/textures/gui/deploy/deploy_incapacitated.dds"   color="928a7cb3"/>
+				</StaticImage>
+				<StaticText align="c" origin="150 -12" text="@game_incapacitated"  font="paragraph_3" textColor="928a7cb3" hidden="false"/>
+
+				<!-- <StaticImage > -->
+					<!-- <RenderObject2D texture="data/textures/gui_ingame/selection_highlight.dds" sizeX="48" sizeY="48" color="0f0f0fff" blendMode="normal_premultiplied_alpha"/> -->
+				<!-- </StaticImage> -->
+			</StaticImage>
+
+			<!--
+			<StaticImage name="base" hidden="false" >
+				<RenderObject2D texture="data/textures/gui/tooltip/tooltip_circle.dds"  sizeX="100" sizeY="100" />
+			</StaticImage>
+			-->
+
+			<StaticImage name="#SelectionCircle">
+				<RenderObject2D texture="data/textures/gui_ingame/selection_normal.dds" sizeX="171" sizeY="171" color="f0e3cc" blendMode="add_masked" />
+				<ImageAnim type="rotate" speed="0.1"/>
+			</StaticImage>
+
+			<StaticImage name="#TeamColorMarker" origin="0 0" >
+				<RenderObject2D texture="data/textures/gui/tooltip/tooltip_circle.dds"  sizeX="100" sizeY="100" color="efe2ca1f" />
+			</StaticImage>
+
+			<StaticImage name="#Progress" origin="0 0" align="" hidden="true">
+				<RenderObject2D texture="data/textures/gui_ingame/reload.dds" scaleX="0.95" scaleY="0.95" blendMode="normal">
+					<TextureAnimation frameWidth="128" frameHeight="128" startFrame="0" endFrame="31" animationTimeMS="500" numLoops="0"/>
+				</RenderObject2D>
+				<!-- <StaticImage> -->
+					<!-- <RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="32" color="0c0b0bbf"/> -->
+				<!-- </StaticImage> -->
+			</StaticImage>
+			<!--
+			<StaticImage name="#HoverCircle" hidden="true" >
+
+				<RenderObject2D texture="data/textures/gui/deploy/deploy_trooperframehover.tga"  sizeX="90" sizeY="90" color="8e8e8e" blendMode="add_masked" />
+			</StaticImage>
+			-->
+		</StaticImage>
+
+	</StaticImage>
+
+	<!-- NOTE: This origin is relative to the edge of the RankIcon above -->
+	<StaticText name="#Name" origin="20 2" text="Pintea Haiducul" align="rt" sizeX="280" font="header_5" textColor="efe2ca" fontAutoDownsize="true"/>
+
+	<StaticImage name="#ClassIcon" origin="0 0" align="lb">
+		<RenderObject2D texture="data/textures/gui/deploy/class_icon_marksman.dds" scale="1.2"/>
+	</StaticImage>
+
+</Item>
+
+<!-- Trooper profile list -->
+<Item name="HUD_Troop_Profiles" align="lt" origin="190 -50" hidden="true">
+	<Item name="#Item" origin="0 -114" ignoreFocus="true" hidden="true" >
+	</Item>
+
+	<Button name="HUD_Cycle_Selection" origin="210 -72" tooltip="@menu_htp_ctrl_dpadv">
+		<RenderObject2D texture="data/textures/hud/cycle_trooper_normal.dds" color="ffffffb4" scale="0.5"/>
+		<OnHover>
+			<RenderObject2D texture="data/textures/hud/cycle_trooper_hover.dds" scale="0.5"/>
+		</OnHover>
+		<OnClick>
+			<Action type="TriggerEvent" target="GUI_GAME_HUD_CYCLE_SELECTED_TROOPER"/>
+		</OnClick>
+	</Button>
+
+	<Item name="#Container" origin="40 -65" >
+		<OnOpen>
+			<Action type="Show" target="#ToggleOff"/>
+			<Action type="Hide" target="#ToggleOn"/>
+		</OnOpen>
+		<OnClose>
+			<Action type="Hide" target="#ToggleOff"/>
+			<Action type="Show" target="#ToggleOn"/>
+		</OnClose>
+
+		<OnScrollDown>
+			<Action type="TriggerEvent" target="GUI_GAME_HUD_PROFILE_SCROLL" iParam="1"/>
+		</OnScrollDown>
+		<OnScrollUp>
+			<Action type="TriggerEvent" target="GUI_GAME_HUD_PROFILE_SCROLL" iParam="0"/>
+		</OnScrollUp>
+	</Item>
+
+	<!-- color hints -->
+	<StaticText name="#QuantityDefault" hidden="true" textColor="efe2ca" />
+	<StaticText name="#QuantityBad" hidden="true" textColor="f01e00" />
+
+	<OnScrollDown>
+		<Action type="TriggerEvent" target="GUI_GAME_HUD_PROFILE_SCROLL" iParam="1"/>
+	</OnScrollDown>
+	<OnScrollUp>
+		<Action type="TriggerEvent" target="GUI_GAME_HUD_PROFILE_SCROLL" iParam="0"/>
+	</OnScrollUp>
+
+	<!--
+	<StaticImage name="Bg" origin="0 28" align="b">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="306" sizeY="32" color="0c0b0b"/>
+	</StaticImage>
+	-->
+	<Button name="#ToggleOn" origin="0 -35" align="t" hidden="true">
+		<RenderObject2D texture="data/textures/hud/hud_trooperlist.dds"  color="ffffffdc" scale="0.8"/>
+		<OnHover>
+			<RenderObject2D texture="data/textures/hud/hud_trooperlist_hover.dds"  scale="0.8" />
+		</OnHover>
+		<OnClick>
+			<Action type="Show" target="#Container"/>
+		</OnClick>
+	</Button>
+	<Button name="#ToggleOff" origin="0 -35" align="t">
+		<RenderObject2D texture="data/textures/hud/hud_trooperlist.dds" color="ffffffdc" flipY="true" scale="0.8" />
+		<OnHover>
+			<RenderObject2D texture="data/textures/hud/hud_trooperlist_hover.dds" flipY="true" scale="0.8"/>
+		</OnHover>
+		<OnClick>
+			<Action type="Hide" target="#Container"/>
+		</OnClick>
+	</Button>
+</Item>
+
+<!--
+<Item name="#ScenarioInfo_ObjectiveTitle" align="ct" origin="0 -300" hidden="false">
+	<OnOpen>
+		<Action type="SetForeground" target="this"/>
+	</OnOpen>
+
+	<Item blurBackground="true" blurColor="7f7f7f" sizeX="500" sizeY="100"/>
+	<StaticText name="#scenario_type" origin="0 0" text="HOSTAGE RESCUE" align="c" font="header_2" textColor="f97b03"/>
+</Item>
+-->
+
+<Item name="#scenario_extra_info" sizeX="1440" sizeY="1440" hidden="true">
+	<OnOpen>
+		<Action type="TriggerEvent" target="GUI_CAPTURE_INPUT"/>
+	</OnOpen>
+	<OnClose>
+		<Action type="TriggerEvent" target="GUI_RELEASE_INPUT"/>
+	</OnClose>
+	<OnKeyDown key0="27" key1="32">
+		<Action type="Hide" target="#scenario_extra_info"/>
+	</OnKeyDown>
+	<!--
+	<StaticImage origin="-30 0" align="lt" >
+		<RenderObject2D texture="data/textures/gui/deploy/bg_left_gradient.tga" sizeX="1300" sizeY="99999" flipX="false" color="40392bff"/>
+	</StaticImage>
+	-->
+
+	<Item sizeX="9999" sizeY="9999" blurBackground="true"/>
+
+	<StaticImage origin="0 300" align="t" >
+		<RenderObject2D texture="data/textures/gui/bg_logo_smoke.dds" scaleX="1.6" scaleY="1.3" flipX="true" color="40392b"/>
+	</StaticImage>
+	<StaticImage origin="0 -100" align="b" >
+		<RenderObject2D texture="data/textures/gui/bg_logo_smoke.dds" scaleX="1.3" scaleY="1.4" color="40392b"/>
+	</StaticImage>
+
+	<StaticImage origin="0 0" align="c">
+		<RenderObject2D texture="data/textures/gui/square.tga"  sizeX="1640" sizeY="1300" color="211e1de6"/>
+
+		<StaticImage origin="0 0" align="t">
+			<RenderObject2D texture="data/textures/gui/square.tga"  sizeX="1640" sizeY="5" color="40392be6"/>
+		</StaticImage>
+		<StaticImage origin="0 0" align="b">
+			<RenderObject2D texture="data/textures/gui/square.tga"  sizeX="1640" sizeY="5" color="40392be6"/>
+		</StaticImage>
+		<StaticImage origin="0 0" align="l">
+			<RenderObject2D texture="data/textures/gui/square.tga"  sizeX="5" sizeY="1300" color="40392be6"/>
+		</StaticImage>
+		<StaticImage origin="0 0" align="r">
+			<RenderObject2D texture="data/textures/gui/square.tga"  sizeX="5" sizeY="1300" color="40392be6"/>
+		</StaticImage>
+	</StaticImage>
+
+	<StaticText name="#map_title" origin="0 -100" text="Map name bla" align="t" font="header_2" textColor="f97b03">
+		<StaticImage origin="0 -84" align="ct">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="f97b03" sizeX="1340" sizeY="5" />
+		</StaticImage>
+	</StaticText>
+
+	<Item origin="0 -230" align="ct" sizeY="190" sizeX="1440">
+		<StaticText name="#scenario_type" origin="0 0" text="HOSTAGE RESCUE" align="ct" font="header_3" textColor="f0e3cc">
+			<StaticImage origin="-90 0" align="l" name="#scenario_tooltip">
+				<!-- replaced by the scenario texture, taken from #ScenarioImages in globals.xml  -->
+				<RenderObject2D texture="data/textures/gui/missions/mission_clear_hostiles.dds"/>
+			</StaticImage>
+		</StaticText>
+		<StaticImage origin="0 -72" align="ct">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="f0e3cc" sizeX="600" sizeY="5" />
+		</StaticImage>
+
+		<!--
+		<StaticImage origin="0 0" align="ct">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="f0e3cc7f" sizeX="1440" sizeY="190" />
+		</StaticImage>
+		-->
+
+		<Item origin="20 -110" align="ct">
+			<Checkbox name="#scenario_condition0" origin="0 0" stealFocus="true" defaultState="UncheckedState" acceptInput="false">
+				<UncheckedState sizeX="38">
+					<!-- <RenderObject2D texture="data/textures/gui/menu_checkbox_empty.tga" scaleX="0.7" scaleY="0.7"/> -->
+				</UncheckedState>
+				<CheckedState>
+					<!-- <RenderObject2D texture="data/textures/gui/menu_checkbox_checked.tga" scaleX="0.7" scaleY="0.7"/> -->
+				</CheckedState>
+
+				<StaticText name="#condition_text" origin="0 0" text="Kill all hostiles" align="c" font="paragraph_2" textColor="f0e3cc">
+					<StaticText origin="-10 0" text="-" align="l" font="paragraph_2" textColor="f0e3cc"/>
+				</StaticText>
+			</Checkbox>
+
+			<Checkbox name="#scenario_condition1" origin="0 -54" stealFocus="true" defaultState="UncheckedState" acceptInput="false">
+				<UncheckedState sizeX="38">
+					<!-- <RenderObject2D texture="data/textures/gui/menu_checkbox_empty.tga" scaleX="0.7" scaleY="0.7"/> -->
+				</UncheckedState>
+				<CheckedState>
+					<!-- <RenderObject2D texture="data/textures/gui/menu_checkbox_checked.tga" scaleX="0.7" scaleY="0.7"/> -->
+				</CheckedState>
+
+				<StaticText name="#condition_text" origin="0 0" text="Kill all hostiles" align="c" font="paragraph_2" textColor="f0e3cc">
+					<StaticText origin="-10 0" text="-" align="l" font="paragraph_2" textColor="f0e3cc"/>
+				</StaticText>
+			</Checkbox>
+		</Item>
+	</Item>
+
+	<Item name="#scenario_challenges" origin="0 -460" align="lt" sizeY="230" sizeX="1440">
+		<StaticText origin="0 0" text="@menu_m_challenge" align="ct" font="header_3" textColor="f0e3cc"/>
+		<StaticImage origin="0 -72" align="ct">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="f0e3cc" sizeX="600" sizeY="5" />
+		</StaticImage>
+
+		<!--
+		<StaticImage origin="0 0" align="lt">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="f0e3cc7f" sizeX="1440" sizeY="210" />
+		</StaticImage>
+		-->
+
+		<Item origin="0 -110" align="lt">
+
+			<!-- Note: if you modify here, make sure to also modify in endscreen.xml / hud.xml / replays.xml, same structure for challenges, which is expected in code -->
+			<Item name="#Challenges" origin="0 0" hidden="false">
+				<StaticText name="#FailedColor" hidden="true" textColor="6b5038"/>
+				<StaticText name="#CompletedColor" hidden="true" textColor="f97b03"/>
+				<Item name="#StartOrigin" origin="550 0" hidden="true"/>
+
+				<!-- name  matters, linked in code -->
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/challenge_empty_small.dds"/>
+					<StaticImage name="#challenge_0" tooltip="@menu_m_challenge_singleplan_ttip">
+						<RenderObject2D texture="data/textures/gui/missions/challenge_oneplan.dds"/>
+						<StaticText origin="50 0" text="@menu_m_challenge_singleplan" align="l" font="paragraph_2" textColor="f0e3cc">
+							<Item origin="10 0" align="r">
+								<StaticText origin="0 0" name="#status" text="@menu_m_challenges_active" align="l" font="paragraph_2" textColor="f0e3cc"/>
+							</Item>
+						</StaticText>
+					</StaticImage>
+				</StaticImage>
+
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/challenge_empty_small.dds"/>
+					<StaticImage name="#challenge_1" tooltip="@menu_m_challenge_onetroop_ttip">
+						<RenderObject2D texture="data/textures/gui/missions/challenge_oneman.dds"/>
+						<StaticText origin="50 0" text="@menu_m_challenge_onetroop" align="l" font="paragraph_2" textColor="f0e3cc">
+							<Item origin="10 0" align="r">
+								<StaticText origin="0 0" name="#status" text="@menu_m_challenges_active" align="l" font="paragraph_2" textColor="f0e3cc"/>
+							</Item>
+						</StaticText>
+					</StaticImage>
+				</StaticImage>
+
+				<!--
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/challenge_empty_small.dds"/>
+					<StaticImage name="#challenge_2" tooltip="@menu_m_challenge_realtime_ttip">
+						<RenderObject2D texture="data/textures/gui/missions/challenge_nopause.dds"/>
+						<StaticText origin="50 0" text="@menu_m_challenge_realtime" align="l" font="paragraph_2" textColor="f0e3cc">
+							<Item origin="10 0" align="r">
+								<StaticText origin="0 0" name="#status" text="@menu_m_challenges_active" align="l" font="paragraph_2" textColor="f0e3cc"/>
+							</Item>
+						</StaticText>
+					</StaticImage>
+				</StaticImage>
+				-->
+
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/challenge_empty_small.dds"/>
+					<StaticImage name="#challenge_3" tooltip="@menu_m_challenge_stealth_ttip">
+						<RenderObject2D texture="data/textures/gui/missions/challenge_noalarm.dds"/>
+						<StaticText origin="50 0" text="@menu_m_challenge_stealth" align="l" font="paragraph_2" textColor="f0e3cc">
+							<Item origin="10 0" align="r">
+								<StaticText origin="0 0" name="#status" text="@menu_m_challenges_active" align="l" font="paragraph_2" textColor="f0e3cc"/>
+							</Item>
+						</StaticText>
+					</StaticImage>
+				</StaticImage>
+
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/challenge_empty_small.dds"/>
+					<StaticImage name="#challenge_4">
+						<RenderObject2D texture="data/textures/gui/missions/challenge_clockrace.dds"/>
+						<Item name="#tooltip_keeper" tooltip="@menu_m_challenge_clockrace_ttip"/> <!-- custom handling of tooltip -->
+						<StaticText origin="50 0" text="@menu_m_challenge_clockrace" align="l" font="paragraph_2" textColor="f0e3cc">
+							<Item origin="10 0" align="r">
+								<StaticText origin="0 0" name="#status" text="@menu_m_challenges_active" align="l" font="paragraph_2" textColor="f0e3cc"/>
+							</Item>
+						</StaticText>
+					</StaticImage>
+				</StaticImage>
+
+				<StaticImage>
+					<RenderObject2D texture="data/textures/gui/challenge_empty_small.dds"/>
+					<StaticImage name="#challenge_5" tooltip="@menu_m_challenge_cleanrun_ttip">
+						<RenderObject2D texture="data/textures/gui/missions/challenge_cleanrun.dds"/>
+						<StaticText origin="50 0" text="@menu_m_challenge_cleanrun" align="l" font="paragraph_2" textColor="f0e3cc">
+							<Item origin="10 0" align="r">
+								<StaticText origin="0 0" name="#status" text="@menu_m_challenges_active" align="l" font="paragraph_2" textColor="f0e3cc"/>
+							</Item>
+						</StaticText>
+					</StaticImage>
+				</StaticImage>
+			</Item>
+		</Item>
+	</Item>
+
+	<Item name="#scenario_description" origin="0 -640" align="t" sizeY="580" sizeX="1540">
+		<!--
+		<StaticImage origin="0 0" align="b">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="000000c8" sizeX="1620" sizeY="500" />
+		</StaticImage>
+		-->
+		<StaticImage origin="0 0" align="b">
+			<RenderObject2D texture="data/textures/gui/campaign/campaign_reportpage.dds" color="ffffffc8" sizeX="1520" sizeY="500"/>
+		</StaticImage>
+
+
+		<StaticText origin="0 0" text="@menu_m_brief" align="ct" font="header_3" textColor="f0e3cc"/>
+		<StaticImage origin="0 -72" align="ct">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="f0e3cc" sizeX="600" sizeY="5" />
+		</StaticImage>
+
+		<Item origin="0 0" align="cb" sizeX="1540" sizeY="500" clipChildren="true"> <!-- a bit larger to avoid clipping the scroll bar -->
+			<StaticText name="#scenario_description_text" sizeX="1500" sizeY="500" origin="5 -5" wordWrap="true" align="tl" text="Kill all hostiles" font="paragraph_2" textColor="211e1d">
+				<ScrollButton align="r" origin="24 0">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="20" sizeY="32" color="f97b0380"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="20" sizeY="32" color="f97b03ff"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="20" sizeY="32" color="f97b03ff"/>
+					</OnClick>
+				</ScrollButton>
+			</StaticText>
+		</Item>
+		<StaticImage origin="0 -10" align="b">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="f0e3cc" sizeX="600" sizeY="5" />
+		</StaticImage>
+	</Item>
+
+	<Button align="rb" origin="0 100">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="295" sizeY="100" color="f0e3cc"/>
+		<ButtonText align="c" origin="0 0" text="@menu_generic_ok" font="header_2" textColor="211e1d"/>
+		<OnHover>
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="295" sizeY="100" color="f97b03"/>
+			<ButtonText align="c" origin="0 0" text="@menu_generic_ok" font="header_2" textColor="211e1d"/>
+		</OnHover>
+		<OnClick>
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="295" sizeY="100" scaleX="0.95" scaleY="0.95" color="f97b03"/>
+			<ButtonText align="c" origin="0 0" text="@menu_generic_ok" font="header_2" textColor="211e1d"/>
+			<Action type="Hide" target="#scenario_extra_info"/>
+		</OnClick>
+	</Button>
+</Item>
+
+</GUIItems>

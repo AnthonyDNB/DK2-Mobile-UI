@@ -1,0 +1,53 @@
+<GUIItems>
+<!--
+	GAME_GUI_HUD_SET_RIGHT_HANDED is the default, should have identical values to the hud.xml file.
+	Note: these are MOSTLY only flipped on the X position. Instead of hardcoding positions, we should only list them here (somehow) and the game can flip the X coordinate.
+	What is different:
+		- the deploy Play button
+		- the deploy Menu button
+-->
+<EventActionBatch name="GAME_GUI_HUD_SET_RIGHT_HANDED">
+	<Action type="SetOrigin" target="HUD_Deploy_Play"      		 params="600 -500 shsv"/>
+	<Action type="SetOrigin" target="HUD_Deploy_Menu"      		 params="-1150 -580 shsv"/>
+
+	<Action type="SetOrigin" target="HUD_PlanningMode_Play"      params="940 -300 shsv"/>
+	<Action type="SetOrigin" target="#HUD_ResetPlans"      		 params="770 -400 shsv"/>
+
+	<Action type="SetOrigin" target="HUD_Paused_Play"      		 params="940 -300 shsv"/>
+	<Action type="SetOrigin" target="HUD_Playing_Pause"    		 params="940 -300 shsv"/>
+	<Action type="SetOrigin" target="HUD_Menu"      		 	 params="-1150 -580 shsv"/>
+	<Action type="SetOrigin" target="HUD_Undo"      		 	 params="1112 -400 shsv"/>
+	<Action type="SetOrigin" target="HUD_ExtraButtons_Expand"    params="1090 597 shsv"/>
+	<Action type="SetOrigin" target="HUD_ExtraButtons"    		 params="1090 597 shsv"/>
+	<Action type="SetOrigin" target="HUD_GoCodes"    		 	 params="940 -560 shsv"/>
+	<Action type="SetOrigin" target="HUD_Sniper"    		 	 params="-960 -470 shsv"/>
+	<Action type="SetOrigin" target="HUD_Fire"    		 	 	 params="-730 -550 shsv"/>
+
+	<Action type="SetOrigin" target="HUD_Troop_Profiles"    	 params="190 -50 lt"/>
+	<Action type="SetOrigin" target="HUD_Cycle_Selection"    	 params="210 -72 c"/>	
+	<Action type="SetOrigin" target="#Container"		    	 params="40 -65 c"/>
+</EventActionBatch>
+
+<EventActionBatch name="GAME_GUI_HUD_SET_LEFT_HANDED">
+	<Action type="SetOrigin" target="HUD_Deploy_Play"      		 params="-939 -299 shsv"/>
+	<Action type="SetOrigin" target="HUD_Deploy_Menu"      		 params="-1150 -580 shsv"/>
+
+	<Action type="SetOrigin" target="HUD_PlanningMode_Play"      params="-940 -300 shsv"/>
+	<Action type="SetOrigin" target="#HUD_ResetPlans"      		 params="-770 -400 shsv"/>
+
+	<Action type="SetOrigin" target="HUD_Paused_Play"      		 params="-940 -300 shsv"/>
+	<Action type="SetOrigin" target="HUD_Playing_Pause"    		 params="-940 -300 shsv"/>
+	<Action type="SetOrigin" target="HUD_Menu"      		 	 params="1150 -580 shsv"/>
+	<Action type="SetOrigin" target="HUD_Undo"      		 	 params="-1112 -400 shsv"/>
+	<Action type="SetOrigin" target="HUD_ExtraButtons_Expand"    params="-1090 597 shsv"/>
+	<Action type="SetOrigin" target="HUD_ExtraButtons"    		 params="-1090 597 shsv"/>
+	<Action type="SetOrigin" target="HUD_GoCodes"    		 	 params="-940 -560 shsv"/>
+	<Action type="SetOrigin" target="HUD_Sniper"    		 	 params="960 -470 shsv"/>
+	<Action type="SetOrigin" target="HUD_Fire"    		 	 	 params="730 -550 shsv"/>
+
+	<Action type="SetOrigin" target="HUD_Troop_Profiles"    	 params="-190 -50 rt"/>
+	<Action type="SetOrigin" target="HUD_Cycle_Selection"    	 params="-210 -72 c"/>	
+	<Action type="SetOrigin" target="#Container"		    	 params="-40 -65 c"/>
+</EventActionBatch>
+
+</GUIItems>

@@ -1,0 +1,1333 @@
+<GUIItems>
+
+<!-- Helpers -->
+<Item name="Menu_Options_Main" hidden="true">
+	<OnOpen>
+		<Action type="Hide" target="Menu_Main"/>
+		<Action type="AddChild" target="Menu_Main_Blurred_Background"/>
+		<Action type="Show" target="Menu_Main_Blurred_Background"/>
+		<Action type="Show" target="Menu_Options"/>
+	</OnOpen>
+
+	<OnClose>
+		<Action type="Hide" target="Menu_Main_Blurred_Background"/>
+		<Action type="Hide" target="Menu_Options"/>
+		<Action type="Show" target="Menu_Main"/>
+	</OnClose>
+</Item>
+
+<Item name="Menu_Options_Ingame" hidden="true">
+	<OnOpen>
+		<Action type="Hide" target="Menu_Ingame"/>
+		<Action type="Show" target="Menu_Options"/>
+	</OnOpen>
+
+	<OnClose>
+		<Action type="Hide" target="Menu_Options"/>
+		<Action type="Show" target="Menu_Ingame"/>
+	</OnClose>
+</Item>
+
+<Item name="Menu_Options_IngameReplay" hidden="true">
+	<OnOpen>
+		<Action type="Hide" target="Menu_Ingame_Replay"/>
+		<Action type="Show" target="Menu_Options"/>
+	</OnOpen>
+
+	<OnClose>
+		<Action type="Hide" target="Menu_Options"/>
+		<Action type="Show" target="Menu_Ingame_Replay"/>
+	</OnClose>
+</Item>
+
+<Item name="Menu_Options_Ingame_Campaign" hidden="true">
+	<OnOpen>
+		<Action type="Hide" target="Menu_Ingame_Campaign"/>
+		<Action type="Show" target="Menu_Options"/>
+	</OnOpen>
+
+	<OnClose>
+		<Action type="Hide" target="Menu_Options"/>
+		<Action type="Show" target="Menu_Ingame_Campaign"/>
+	</OnClose>
+</Item>
+
+<Item name="Menu_Credits_Main" hidden="true">
+	<OnOpen>
+		<Action type="Show" target="Menu_Credits"/>
+		<!-- <Action type="Hide" target="Menu_Options_Apply"/> -->
+	</OnOpen>
+
+	<OnClose>
+		<Action type="Hide" target="Menu_Credits"/>
+		<!-- <Action type="Show" target="Menu_Options_Apply"/> -->
+	</OnClose>
+</Item>
+
+<Item name="Menu_Credits" origin="0 0" hidden="true">
+	<OnKeyDown key0="27">
+		<Action type="Click" target="Menu_Credits_Back"/>
+	</OnKeyDown>
+
+	<OnOpen>
+		<Action type="TriggerEvent" target="GUI_CAPTURE_INPUT"/>
+	</OnOpen>
+
+	<OnClose>
+		<Action type="TriggerEvent" target="GUI_RELEASE_INPUT"/>
+	</OnClose>
+
+	<!-- hide background because we don't hide the Option menu when we open this one, so it would be visible in the back -->
+	<StaticImage origin="0 0">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="99999" sizeY="99999" color="0c0b0b"/>
+	</StaticImage>
+
+	<StaticImage origin="0 0">
+		<RenderObject2D texture="data/textures/gui/bg_texture.dds" sizeX="7680" color="f0e3cc26" sizeY="1920" texRepeatX="3" texRepeatY="1"/>
+	</StaticImage>
+
+	<StaticImage name="ScreenBg" origin="0 0">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="2560" sizeY="9999" color="0c0b0bbf"/>
+		<StaticImage align="l" origin="-128 0">
+			<RenderObject2D texture="data/textures/gui/bg_edge.dds" flipX="true" />
+		</StaticImage>
+		<StaticImage align="r" origin="128 0">
+			<RenderObject2D texture="data/textures/gui/bg_edge.dds" flipY="true" />
+		</StaticImage>
+	</StaticImage>
+
+	<Item sizeX="2000" sizeY="1200" origin="0 90">
+		<StaticImage align="t" name="TitleBg" origin="0 0">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="2020" sizeY="100" color="f97b03"/>
+			<StaticText origin="-20 0" text="@menu_options_credits" font="header_2" textColor="201f1b" align="c"/>
+		</StaticImage>
+
+		<StaticImage align="t" origin="0 -120">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1600" sizeY="1160" color="211e1dB3"/>
+
+			<StaticImage align="r" origin="40 0">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="1160" color="211e1dB3"/>
+			</StaticImage>
+
+			<ItemList name="blabla" align="c" origin="0 0" direction="y" sizeX="1600" sizeY="1160" clipChildren="true">
+				<ButtonGraphics align="r" origin="40 0">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="64" color="f97b0340"/>
+					<OnHover>
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="64" color="f97b03ff"/>
+					</OnHover>
+					<OnClick>
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="64" color="f97b03ff"/>
+					</OnClick>
+				</ButtonGraphics>
+
+				<StaticImage origin="0 540" sizeY="70">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1600" sizeY="70" color="00000050"/>
+					<StaticText text="KILLHOUSE GAMES" font="header_3" textColor="f97b03"/>
+				</StaticImage>
+				<Item origin="0 470">
+					<StaticText text="Adrian Cruceanu" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 420">
+					<StaticText text="Adrian Maraloiu" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 370">
+					<StaticText text="Dan Dimitrescu" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 320">
+					<StaticText text="Iulia Tivig" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 270">
+					<StaticText text="Jakub Wójcik" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 220">
+					<StaticText text="Mihai Gosa" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 170">
+					<StaticText text="Serban Nicolescu" font="header_4" textColor="f0e3cc"/>
+				</Item>
+
+				<StaticImage origin="0 50">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1600" sizeY="70" color="00000050"/>
+					<StaticText origin="0 0" text="@menu_options_credits_additional" font="header_3" textColor="f97b03"/>
+				</StaticImage>
+
+				<Item origin="0 -20">
+					<StaticText text="Cosmin Mîrza - Music & Sound FX" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -70">
+					<StaticText text="Oskar Nordkvist Persson - Programming" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -120">
+					<StaticText text="Cătălin Saitan - Programming" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -170">
+					<StaticText text="Mihai Popescu - Sound FX" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -220">
+					<StaticText text="Luter Ionov - Environment Art" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -270">
+					<StaticText text="Alex Stănculescu - Environment Art" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -320">
+					<StaticText text="Ionuț Nicolaescu - Environment Art" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -370">
+					<StaticText text="George Cercheaza - Environment Art" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -420">
+					<StaticText text="FatFox Animation - Animation" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -470">
+					<StaticText text="Mihai Daranga - Animation" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -520">
+					<StaticText text="Reuben Yu - Blender KHM Exporter" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -570">
+					<StaticText text="William Green - Writing" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -620">
+					<StaticText text="Arseny Pechorin - Translation (Russian)" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -670">
+					<StaticText text="Luis Alfonso Sánchez López - Translation (Spanish)" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -720">
+					<StaticText text="Cats Are Fluid - Translation (Korean)" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -770">
+					<StaticText text="Allcorrect - Localization service" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+
+				<Item origin="0 -820">
+					<StaticText text="Daria Semenova - Localization Project Manager" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -870">
+					<StaticText text="Elizaveta Iarusova - Localization Team Lead" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -920">
+					<StaticText text="Danil Belousov - Localization Manager" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -970">
+					<StaticText text="Fisher Deng, Yi Wang - Translation (Simplified Chinese)" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1020">
+					<StaticText text="Morwenna Le Bevillon, Jacques Galon - Translation (French)" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1070">
+					<StaticText text="Ramona Kuh, Daniel Raab - Translation (German)" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1120">
+					<StaticText text="Mog Wataame, Yuki Komiya - Translation (Japanese)" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1170">
+					<StaticText text="Paweł Grodowski, Artur Zarzycki, Mateusz Sajna - Translation (Polish)" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1220">
+					<StaticText text="Roberto Bechtlufft, Fernando de Siqueira Rodrigues, Maryanne Linz - Translation (Portuguese)" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1270">
+					<StaticText text="Brandon Nguyen - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1320">
+					<StaticText text="Mike De La Morte - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1370">
+					<StaticText text="Julia Mikayla Wilson - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1420">
+					<StaticText text="Vivian Reed - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1470">
+					<StaticText text="Hesham Elshazly - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1520">
+					<StaticText text="Jodi Hansen - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1570">
+					<StaticText text="Controlled Pairs - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1620">
+					<StaticText text="Lawrence Brenner - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1670">
+					<StaticText text="Paul Moran - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1720">
+					<StaticText text="Will Redwood - Voice acting" align="c" font="header_4" textColor="f0e3cc"/>
+				</Item>
+
+
+				<StaticImage origin="0 -1840">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1600" sizeY="70" color="00000050"/>
+					<StaticText origin="0 0" text="@menu_options_credits_thanks" font="header_3" textColor="f97b03"/>
+				</StaticImage>
+
+				<Item origin="0 -1890" sizeX="1580">
+					<StaticText text="To community moderators, friends, modders and playtesters:
+
+					Oreste 'Axi0s' Gamba, C2, ThatKoreanGamer, Botclone, OhHeckItsPeck, OursIsTheFury, sniperwhg, Spyder638, Austin 'Sly' Hembree, Alejandro 'Levantera' Toledo, Tudor 'Tolberti' Serban,
+					Lydia, Haven Bellevue, Pilzquadrat, Taylor, Rosh451, I Blame Rosh, Cat, alex, Lane Araujo, Eric Smith, Mr. Napalm, Risotte Wong, 20190611, lion.BlueEyed, Fly In The Sky, dogma, DoppelJ, D Boy (aka Daboboye), gykpro, Jordon 'Fluffy' Collister, Marcus Anthony (AnthonyDNB), E.SCIAUD (PIF35), TAC-22, Hu, Radrobot, The_Outliers, Ole Martin Øverdal (Olem), Christian Condrad (Briz), Alex, mich46, Sasha, Ganjirah, UBERCHAD" align="t" wordWrap="true" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -1890">
+				</Item>
+				<Item origin="0 -1940">
+				</Item>
+				<Item origin="0 -1990">
+				</Item>
+				<Item origin="0 -2040">
+				</Item>
+				<Item origin="0 -2090">
+				</Item>
+				<Item origin="0 -2140">
+				</Item>
+				<Item origin="0 -2190">
+				</Item>
+				<Item origin="0 -2240">
+				</Item>
+				<Item origin="0 -2240">
+				</Item>
+				<Item origin="0 -2290">
+				</Item>
+				<Item origin="0 -2340">
+				</Item>
+				<Item origin="0 -2390">
+				</Item>
+
+				<StaticImage origin="0 -2560">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1600" sizeY="70" color="00000050"/>
+					<StaticText origin="0 0" text="@menu_options_credits_3rdparty" font="header_3" textColor="f97b03"/>
+				</StaticImage>
+				<Item origin="0 -2610" sizeX="1580">
+					<StaticText text="This software uses OpenAL-soft (LGPL), FFMPEG (LGPL), Nvidia PhysX (BSD 3), ImGui (MIT), tinyxml2 (zlib), libcurl (free), FreeType (FTL), miniz (MIT).
+					See readme.txt for details." align="t" wordWrap="true" font="header_4" textColor="f0e3cc"/>
+				</Item>
+				<Item origin="0 -2660">
+				</Item>
+				<Item origin="0 -2710">
+				</Item>
+				<Item origin="0 -2760">
+				</Item>
+				<Item origin="0 -2810">
+				</Item>
+			</ItemList>
+		</StaticImage>
+	</Item>
+
+	<Item align="sv" origin="0 -688">
+		<StaticImage name="ScreenFooter" align="b" origin="0 -32">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="9999" sizeY="120" color="211e1d"/>
+		</StaticImage>
+
+		<!-- back button -->
+		<Button name="Menu_Credits_Back" align="lb" origin="-950 -4">
+			<ButtonText align="l" origin="20 0" text="@menu_generic_back" font="header_2" textColor="f0e3cc"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="f0e3cc" flipX="false"/>
+				<ButtonText align="l" origin="20 0" text="@menu_generic_back" font="header_2" textColor="211e1d"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="40392b" flipX="false"/>
+				<Action type="Hide" target="Menu_Credits_Main"/>
+			</OnClick>
+		</Button>
+	</Item>
+</Item>
+
+<Item name="Menu_Options" origin="0 0" hidden="true">
+	<OnKeyDown key0="27">
+		<Action type="Click" target="Menu_Options_Back"/>
+	</OnKeyDown>
+
+	<OnOpen>
+		<Action type="TriggerEvent" target="GUI_CAPTURE_INPUT"/>
+		<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_LOAD_PAGE"/>
+	</OnOpen>
+
+	<OnClose>
+		<Action type="TriggerEvent" target="GUI_RELEASE_INPUT"/>
+		<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_BACK"/>
+		<Action type="Hide" target="Menu_Options_Main"/>
+		<Action type="Hide" target="Menu_Options_Ingame"/>
+		<Action type="Hide" target="Menu_Options_IngameReplay"/>
+		<Action type="Hide" target="Menu_Options_Ingame_Campaign"/>
+	</OnClose>
+
+	<Item origin="0 0" sizeX="9999" sizeY="9999" blurBackground="true" blurColor="a0a0a0">
+	</Item>
+
+	<StaticImage origin="0 0">
+		<RenderObject2D texture="data/textures/gui/bg_texture.dds" sizeX="7680" color="f0e3cc26" sizeY="1920" texRepeatX="3" texRepeatY="1"/>
+	</StaticImage>
+	<StaticImage name="ScreenBg" origin="0 0">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="2560" sizeY="9999" color="0c0b0bbf"/>
+		<StaticImage align="l" origin="-128 0">
+			<RenderObject2D texture="data/textures/gui/bg_edge.dds" flipX="true" />
+		</StaticImage>
+		<StaticImage align="r" origin="128 0">
+			<RenderObject2D texture="data/textures/gui/bg_edge.dds" flipY="true" />
+		</StaticImage>
+	</StaticImage>
+
+	<Item align="sv" origin="0 -688">
+		<StaticImage name="ScreenFooter" align="b" origin="0 -32">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="9999" sizeY="120" color="211e1d"/>
+		</StaticImage>
+
+		<!-- back button -->
+		<Button name="Menu_Options_Back" align="lb" origin="-950 -4">
+			<ButtonText align="l" origin="20 0" text="@menu_generic_back" font="header_2" textColor="f0e3cc"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="f0e3cc" flipX="false"/>
+				<ButtonText align="l" origin="20 0" text="@menu_generic_back" font="header_2" textColor="211e1d"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="40392b" flipX="false"/>
+				<Action type="Hide" target="Menu_Options"/>
+				<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_APPLY"/>
+			</OnClick>
+		</Button>
+
+		<!-- Apply button
+		<Button name="Menu_Options_Apply" align="rb" origin="950 -4">
+			<ButtonText align="r" origin="-20 0" text="@menu_options_apply" font="header_2" textColor="f0e3cc"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="f0e3cc" flipX="true"/>
+				<ButtonText align="r" origin="-20 0" text="@menu_options_apply" font="header_2" textColor="211e1d"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="40392b" flipX="true"/>
+				<Action type="Hide" target="Menu_Options"/>
+				<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_APPLY"/>
+			</OnClick>
+		</Button>
+		 -->
+
+		<!-- Credits button -->
+		<Button origin="0 -4" align="cb" acceptInput="true" hidden="false">
+			<ButtonText origin="0 0" text="@menu_options_credits" align="c" font="header_2" textColor="f0e3cc"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/menu_select.dds" color="f0e3cc" />
+				<ButtonText origin="0 0" text="@menu_options_credits" align="c" font="header_2" textColor="40382b"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/menu_select.dds" color="40382b" />
+				<Action type="Show" target="Menu_Credits_Main"/>
+			</OnClick>
+		</Button>
+
+<!--
+		<Button name="Options_UnlockAllContent" align="cb" origin="550 10">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="400" sizeY="48" color="f00000"/>
+			<ButtonText text="UNLOCK ALL CONTENT" origin="0 0" font="header_4" textColor="f0e3cc" />
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="400" sizeY="48" color="f0e3cc"/>
+				<ButtonText text="UNLOCK ALL CONTENT" origin="0 0" font="header_4" textColor="f00000" />
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="400" sizeY="48" color="f0e3cc"/>
+				<ButtonText text="UNLOCK ALL CONTENT" origin="0 0" font="header_4" textColor="f00000" />
+				<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_UNLOCK_ALL_GAME_CONTENT"/>
+			</OnClick>
+		</Button>
+-->
+	</Item>
+
+	<Item sizeX="1440" sizeY="1200" origin="0 90">
+
+			<StaticImage align="t" name="TitleBg" origin="0 0" clipChildren="true">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1750" sizeY="100" color="f97b03"/>
+
+				<StaticImage origin="0 0" align="c">
+					<RenderObject2D texture="data/textures/gui/campaign/ironman_endscreen.dds" blendMode="multiply"/>
+				</StaticImage>
+
+				<StaticImage origin="0 0" align="c">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1750" sizeY="100" color="f97b03bf"/>
+				</StaticImage>
+
+				<StaticImage origin="0 0" align="lt">
+					<RenderObject2D texture="data/textures/gui/deploy/deploy_class_diagonalbars.dds" sizeX="200" sizeY="105" color="0c0b0b33"/>
+				</StaticImage>
+				<StaticImage origin="200 0" align="l">
+					<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga" scaleX="1.4" scaleY="1.4" color="0c0b0b33"/>
+				</StaticImage>
+				<StaticImage origin="300 0" align="l">
+					<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga" scaleX="1.4" scaleY="1.4" color="0c0b0b33"/>
+				</StaticImage>
+				<StaticImage origin="400 0" align="l">
+					<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga" scaleX="1.4" scaleY="1.4" color="0c0b0b33"/>
+				</StaticImage>
+
+				<StaticImage origin="0 0" align="rt">
+					<RenderObject2D texture="data/textures/gui/deploy/deploy_class_diagonalbars.dds" flipX="true" sizeX="200" sizeY="105" color="0c0b0b33"/>
+				</StaticImage>
+				<StaticImage origin="-200 0" align="r">
+					<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga" scaleX="1.4" scaleY="1.4" color="0c0b0b33"/>
+				</StaticImage>
+				<StaticImage origin="-300 0" align="r">
+					<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga" scaleX="1.4" scaleY="1.4" color="0c0b0b33"/>
+				</StaticImage>
+				<StaticImage origin="-400 0" align="r">
+					<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga" scaleX="1.4" scaleY="1.4" color="0c0b0b33"/>
+				</StaticImage>
+
+
+
+				<!-- <StaticText origin="-20 0" text="@menu_options_options" font="header_2" textColor="201f1b" align="c"/> -->
+				<Button origin="0 0" align="c">
+					<ButtonText text="@menu_options_options" font="header_2" textColor="211e1d" align="c"/>
+					<OnClick>
+						<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_ENABLE_DEV"/>
+					</OnClick>
+				</Button>
+
+				<StaticText name="#DevHint" hidden="true" origin="-20 0" align="r" text="DEV" font="header_2" textColor="201f1b"/>
+
+				<StaticText name="#version_number" text="v" align="l" origin="20 0" font="header_3" textColor="201f1b" />
+			</StaticImage>
+
+			<!-- Game Options -->
+			<Item align="t" sizeX="1200" sizeY="0" origin="0 -120">
+
+				<StaticImage align="t" origin="0 0">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="570" color="211e1dB3"/>
+					<StaticImage align="t" origin="0 0">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="72" color="f97b03"/>
+						<StaticImage origin="0 0" align="rt">
+							<RenderObject2D texture="data/textures/gui/deploy/deploy_class_diagonalbars.dds" flipX="true" sizeX="140" sizeY="75" color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-160 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-230 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-300 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticText text="@menu_options_game" align="l" origin="20 0" font="header_3" textColor="201f1b" />
+					</StaticImage>
+				</StaticImage>
+
+				<Item align="t" origin="0 -120" sizeX="1200">
+					<StaticImage origin="0 0">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="60" color="00000050"/>
+					</StaticImage>
+					<StaticImage origin="0 -120">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="60" color="00000050"/>
+					</StaticImage>
+					<StaticImage origin="0 -240">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="60" color="00000050"/>
+					</StaticImage>
+					<StaticImage origin="0 -360">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="60" color="00000050"/>
+					</StaticImage>
+					<StaticText origin="16 0" text="@menu_options_language" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -60" text="@menu_options_gore_slider" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -120" text="@menu_options_colored_plans" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -180" text="@menu_options_reset_game_progress" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -240" text="@menu_options_savegames" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -300" text="@menu_options_hudsize" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -360" text="@menu_options_hudflip" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -420" text="@menu_options_tap_for_waypoints" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<!-- DISABLED for now, along with Options_CloudSync below: no free row in this panel. GameGUI::OnOptionsLoadPage keeps them hidden -->
+					<StaticImage name="Options_CloudSync_Stripe" origin="0 -360" hidden="true">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="996" sizeY="60" color="00000050"/>
+					</StaticImage>
+					<StaticText name="Options_CloudSync_Label" origin="16 -360" text="@menu_options_cloud_sync" align="l" font="paragraph_2" textColor="f0e3cc" hidden="true"/>
+				</Item>
+
+				<Item align="t" origin="395 -120">
+					<!-- language -->
+					<Item origin="0 0">
+						<StaticImage origin="0 0" hidden="false">
+							<RenderObject2D texture="data/textures/gui/menu_class_background.tga"/>
+							<StaticText name="Options_Language" text="Engrish" font="paragraph_2" textColor="f0e3cc"/>
+
+							<Button origin="0 0" align="l">
+								<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga" flipX="true"/>
+								<OnHover>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_hover.tga" flipX="true"/>
+								</OnHover>
+								<OnClick>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga" flipX="true"/>
+									<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_PREV_LANGUAGE"/>
+								</OnClick>
+							</Button>
+
+							<Button origin="0 0" align="r">
+								<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga"/>
+								<OnHover>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_hover.tga"/>
+								</OnHover>
+								<OnClick>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga"/>
+									<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_NEXT_LANGUAGE"/>
+								</OnClick>
+							</Button>
+						</StaticImage>
+					</Item>
+
+					<!-- gore -->
+					<Slider name="Options_Gore" origin="0 -60" stealFocus="true" sliderType="linear" startValue="0" endValue="2" integerValues="true" tooltip="@menu_options_gore_slider_ttip">
+						<BackgroundGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderbar_normal.tga"/>
+						</BackgroundGraphics>
+
+						<ButtonGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderpointer_normal.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnHover>
+							<OnClick>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnClick>
+						</ButtonGraphics>
+					</Slider>
+
+					<!-- colored plans -->
+					<Item origin="0 -120">
+						<StaticImage>
+							<RenderObject2D texture="data/textures/gui/menu_class_background.tga" />
+							<StaticText name="Options_ColoredPlans" text="No" font="paragraph_2" sizeX="320" fontAutoDownsize="true" textColor="f0e3cc"/>
+
+							<Button origin="0 0" align="l" stealFocus="true">
+								<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga" flipX="true"/>
+								<OnHover>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_hover.tga" flipX="true"/>
+								</OnHover>
+								<OnClick>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga" flipX="true"/>
+									<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_PREV_COLORED_PLANS"/>
+								</OnClick>
+							</Button>
+
+							<Button origin="0 0" align="r" stealFocus="true">
+								<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga"/>
+								<OnHover>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_hover.tga"/>
+								</OnHover>
+								<OnClick>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga"/>
+									<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_NEXT_COLORED_PLANS"/>
+								</OnClick>
+							</Button>
+						</StaticImage>
+					</Item>
+
+					<!-- reset game progress -->
+					<Button origin="0 -180" tooltip="@menu_options_reset_game_progress_ttip">
+						<RenderObject2D texture="data/textures/gui/menu_resetprogress_normal.tga" color="ffffff"/>
+						<OnHover>
+							<RenderObject2D texture="data/textures/gui/menu_resetprogress_hover.tga"/>
+						</OnHover>
+						<OnClick>
+							<RenderObject2D texture="data/textures/gui/menu_resetprogress_hover.tga" color="ffffff8c"/>
+							<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_RESET_PROGRESS"/>
+						</OnClick>
+					</Button>
+
+
+					<!-- upload/download savegames buttons -->
+					<Button origin="-90 -240" tooltip="@menu_options_savegames_import">
+						<RenderObject2D texture="data/textures/gui/menu_savereplay_normal.dds" scale="0.8"/>
+						<OnHover>
+							<RenderObject2D texture="data/textures/gui/menu_savereplay_hover.dds" scale="0.8"/>
+						</OnHover>
+						<OnClick>
+							<RenderObject2D texture="data/textures/gui/menu_savereplay_normal.dds" scale="0.8"/>
+							<Action type="Show" target="#ImportSavegamesDialog"/>
+						</OnClick>
+					</Button>
+					<Button origin="90 -240" tooltip="@menu_options_savegames_export">
+						<RenderObject2D texture="data/textures/gui/menu_savereplay_normal.dds" scale="0.8" flipY="true"/>
+						<OnHover>
+							<RenderObject2D texture="data/textures/gui/menu_savereplay_hover.dds" scale="0.8" flipY="true"/>
+						</OnHover>
+						<OnClick>
+							<RenderObject2D texture="data/textures/gui/menu_savereplay_normal.dds" scale="0.8" flipY="true"/>
+							<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_EXPORT_PROGRESS"/>
+						</OnClick>
+					</Button>
+
+					<Slider name="Options_HUDSize" stealFocus="true" origin="0 -300" sliderType="linear" startValue="0" endValue="1" integerValues="false">
+						<BackgroundGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderbar_wide.tga"/>
+						</BackgroundGraphics>
+						<ButtonGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderpointer_normal.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnHover>
+							<OnClick>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnClick>
+						</ButtonGraphics>
+					</Slider>
+
+					<!-- DISABLED for now: iCloud sync killswitch, hidden until the panel has a free row for it (see GameGUI::OnOptionsLoadPage) -->
+					<Checkbox name="Options_CloudSync" origin="0 -360" stealFocus="true" defaultState="CheckedState" hidden="true">
+						<UncheckedState>
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_empty.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_empty_hover.tga"/>
+							</OnHover>
+						</UncheckedState>
+
+						<CheckedState>
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_checked.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_checked_hover.tga"/>
+							</OnHover>
+						</CheckedState>
+					</Checkbox>
+
+					<Checkbox name="Options_HUDFlip" origin="0 -360" stealFocus="true" defaultState="CheckedState">
+						<UncheckedState>
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_empty.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_empty_hover.tga"/>
+							</OnHover>
+						</UncheckedState>
+
+						<CheckedState>
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_checked.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_checked_hover.tga"/>
+							</OnHover>
+						</CheckedState>
+					</Checkbox>
+
+					<Checkbox name="Options_TapForActionMenu" origin="0 -420" stealFocus="true" defaultState="CheckedState">
+						<UncheckedState>
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_empty.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_empty_hover.tga"/>
+							</OnHover>
+						</UncheckedState>
+
+						<CheckedState>
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_checked.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_checked_hover.tga"/>
+							</OnHover>
+						</CheckedState>
+					</Checkbox>
+				</Item>
+			</Item>
+
+			<!-- Video Options -->
+			<Item align="t" sizeX="1200" sizeY="0" origin="0 -940">
+				<StaticImage align="t" origin="0 0">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="330" color="211e1dB3"/>
+					<StaticImage align="t" origin="0 0">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="72" color="f97b03"/>
+						<StaticImage origin="0 0" align="rt">
+							<RenderObject2D texture="data/textures/gui/deploy/deploy_class_diagonalbars.dds" flipX="true" sizeX="140" sizeY="75" color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-160 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-230 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-300 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticText name="Options_Resolution_Header" text="@menu_options_video" align="l" origin="20 0" font="header_3" textColor="201f1b" />
+					</StaticImage>
+				</StaticImage>
+
+				<Item align="t" origin="0 -120" sizeX="1200">
+					<StaticImage origin="0 0">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="60" color="00000050"/>
+					</StaticImage>
+					<StaticImage origin="0 -120">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="60" color="00000050"/>
+					</StaticImage>
+					<!--<StaticText origin="16 0" text="@menu_options_res" align="l" font="paragraph_2" textColor="f0e3cc" hidden="false"/>-->
+					<StaticText origin="16 -0" text="@menu_options_maxfps" name="Options_MaxFPS_Text" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -60" text="@menu_options_graphicsquality" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -120" text="@menu_options_shadowsquality" align="l" font="paragraph_2" textColor="f0e3cc"/>
+				</Item>
+
+				<Item align="t" origin="395 -120">
+					<!-- resolution
+					<Item origin="0 0" hidden="false">
+						<StaticImage origin="0 0" hidden="false">
+							<RenderObject2D texture="data/textures/gui/menu_class_background.tga"/>
+							<StaticText name="Options_Resolution" text="1920x1080" font="paragraph_2" textColor="f0e3cc"/>
+
+							<Button name="Options_ResBut1" origin="0 0" align="l" stealFocus="true">
+								<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga" flipX="true"/>
+								<OnHover>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_hover.tga" flipX="true"/>
+								</OnHover>
+								<OnClick>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga" flipX="true"/>
+									<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_PREV_RESOLUTION"/>
+								</OnClick>
+							</Button>
+
+							<Button name="Options_ResBut2" origin="0 0" align="r" stealFocus="true">
+								<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga"/>
+								<OnHover>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_hover.tga"/>
+								</OnHover>
+								<OnClick>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga"/>
+									<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_NEXT_RESOLUTION"/>
+								</OnClick>
+							</Button>
+						</StaticImage>
+					</Item>
+					 -->
+
+					<!-- Max FPS -->
+					<Slider name="Options_MaxFPS" stealFocus="true" origin="0 0" sliderType="linear" startValue="30" endValue="124" integerValues="true">
+						<BackgroundGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderbar_wide.tga"/>
+						</BackgroundGraphics>
+						<ButtonGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderpointer_normal.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnHover>
+							<OnClick>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnClick>
+						</ButtonGraphics>
+					</Slider>
+
+					<Item origin="0 -60">
+						<StaticImage tooltip="@menu_options_graphicsquality_ttip">
+							<RenderObject2D texture="data/textures/gui/menu_class_background.tga" />
+							<StaticText name="Options_GraphicsQuality" text="None" font="paragraph_2" textColor="f0e3cc"/>
+
+							<Button origin="0 0" align="l" stealFocus="true">
+								<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga" flipX="true"/>
+								<OnHover>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_hover.tga" flipX="true"/>
+								</OnHover>
+								<OnClick>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga" flipX="true"/>
+									<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_PREV_GFX_QUALITY"/>
+								</OnClick>
+							</Button>
+
+							<Button origin="0 0" align="r" stealFocus="true">
+								<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga"/>
+								<OnHover>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_hover.tga"/>
+								</OnHover>
+								<OnClick>
+									<RenderObject2D texture="data/textures/gui/menu_arrowright_normal.tga"/>
+									<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_NEXT_GFX_QUALITY"/>
+								</OnClick>
+							</Button>
+						</StaticImage>
+					</Item>
+
+					<Checkbox name="Options_ShadowsQuality" origin="0 -120" defaultState="CheckedState" hidden="false">
+						<UncheckedState>
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_empty.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_empty_hover.tga"/>
+							</OnHover>
+						</UncheckedState>
+						<CheckedState>
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_checked.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_checked_hover.tga"/>
+							</OnHover>
+						</CheckedState>
+					</Checkbox>
+				</Item>
+			</Item>
+
+			<!-- Sound Options -->
+			<Item align="t" sizeX="1200" sizeY="340" origin="0 -710" >
+				<StaticImage align="t" origin="0 0">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="210" color="211e1dB3"/>
+					<StaticImage align="t" origin="0 0">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="72" color="f97b03"/>
+						<StaticImage origin="0 0" align="rt">
+							<RenderObject2D texture="data/textures/gui/deploy/deploy_class_diagonalbars.dds" flipX="true" sizeX="140" sizeY="75" color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-160 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-230 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticText text="@menu_options_sound" align="l" origin="20 0" font="header_3" textColor="201f1b" />
+					</StaticImage>
+				</StaticImage>
+
+				<Item align="t" origin="0 -120" sizeX="1200">
+					<StaticImage origin="0 0">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="60" color="00000050"/>
+					</StaticImage>
+
+					<StaticText origin="16 0" text="@menu_options_music_slider" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<StaticText origin="16 -60" text="@menu_options_game_slider" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					<!--
+					<StaticText origin="16 -120" text="@menu_options_dynreverb" align="l" font="paragraph_2" textColor="f0e3cc"/>
+					-->
+				</Item>
+
+				<Item align="t" origin="395 -120">
+					<!-- Music volume -->
+					<Slider name="Options_Music_Volume" origin="0 0" stealFocus="true" sliderType="linear" startValue="0" endValue="1" integerValues="false">
+						<BackgroundGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderbar_wide.tga"/>
+						</BackgroundGraphics>
+						<ButtonGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderpointer_normal.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnHover>
+							<OnClick>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnClick>
+						</ButtonGraphics>
+						<OnCursorMove>
+							<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_VOLUME_CHANGED"/>
+						</OnCursorMove>
+					</Slider>
+
+					<!-- Game Volume -->
+					<Slider name="Options_Game_Volume" origin="0 -60" stealFocus="true" sliderType="linear" startValue="0" endValue="1" integerValues="false">
+						<BackgroundGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderbar_wide.tga"/>
+						</BackgroundGraphics>
+						<ButtonGraphics>
+							<RenderObject2D texture="data/textures/gui/menu_sliderpointer_normal.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnHover>
+							<OnClick>
+								<RenderObject2D texture="data/textures/gui/menu_sliderpointer_hover.tga"/>
+							</OnClick>
+						</ButtonGraphics>
+						<OnCursorMove>
+							<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_VOLUME_CHANGED"/>
+						</OnCursorMove>
+					</Slider>
+
+					<!-- Reverb
+					<Checkbox name="Options_DynamicReverb" origin="0 -120" stealFocus="true" defaultState="CheckedState">
+						<UncheckedState tooltip="@menu_options_dynreverb_ttip">
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_empty.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_empty_hover.tga"/>
+							</OnHover>
+						</UncheckedState>
+
+						<CheckedState tooltip="@menu_options_dynreverb_ttip">
+							<RenderObject2D texture="data/textures/gui/menu_checkbox_checked.tga"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/menu_checkbox_checked_hover.tga"/>
+							</OnHover>
+						</CheckedState>
+					</Checkbox>
+					-->
+				</Item>
+			</Item>
+
+			<!-- Keybindings -->
+			<Item name="#Keybinds_PC" align="t" sizeX="1200" sizeY="900" origin="512 -520" hidden="true">
+
+				<!-- header -->
+				<StaticImage align="t" origin="0 0">
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="753" color="211e1dB3"/>
+					<StaticImage align="t" origin="0 0">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1200" sizeY="72" color="f97b03"/>
+						<StaticImage origin="0 0" align="rt">
+							<RenderObject2D texture="data/textures/gui/deploy/deploy_class_diagonalbars.dds" flipX="true" sizeX="140" sizeY="75" color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-160 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-230 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticImage origin="-300 0" align="r">
+							<RenderObject2D texture="data/textures/gui/missions/pack_stars.tga"  color="0c0b0b33"/>
+						</StaticImage>
+						<StaticText text="@menu_options_keybindings" align="l" origin="20 0" font="header_3" textColor="201f1b" />
+
+						<Button name="#Keybinds_ChangeButton" origin="-6 -6" align="rt">
+							<RenderObject2D texture="data/textures/gui/button_hover_01.tga" flipX="true" color="40382b" scaleX="0.9" scaleY="0.9"/>
+							<ButtonText origin="-20 0" text="@keybind_menu_change" align="r" font="header_3" textColor="f0e3cc"/>
+							<OnHover>
+								<RenderObject2D texture="data/textures/gui/button_hover_01.tga" flipX="true" color="f0e3cc" scaleX="0.9" scaleY="0.9"/>
+								<ButtonText origin="-20 0" text="@keybind_menu_change" align="r" font="header_3" textColor="40382b"/>
+							</OnHover>
+							<OnClick>
+								<RenderObject2D texture="data/textures/gui/button_hover_01.tga" flipX="true" color="40382b" scaleX="0.9" scaleY="0.9"/>
+								<Action type="Show" target="#KeyBindingDialog"/>
+							</OnClick>
+						</Button>
+					</StaticImage>
+				</StaticImage>
+
+				<Item name="#Keybinds_ItemTemplate" origin="0 0" sizeX="996" sizeY="60" hidden="true">
+					<StaticImage name="#bg" origin="0 0" align="l" >
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="996" sizeY="60" color="00000050"/>
+					</StaticImage>
+
+					<StaticText name="#event" origin="16 0" align="l" text="@keybind_toggle_play"  font="paragraph_2" textColor="f0e3cc"/>
+
+					<StaticText name="#bind" origin="-16 0" align="r" text="@keybind_toggle_play"  font="paragraph_2" textColor="f0e3cc"/>
+				</Item>
+
+				<ItemList name="#Keybinds_List" hidden="false" align="t" origin="0 -90" sizeX="996" sizeY="660" direction="y" clipChildren="true">
+					<ButtonGraphics align="r" origin="0 0">
+						<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="32" color="f97b0340"/>
+						<OnHover>
+							<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="32" color="f97b03ff"/>
+						</OnHover>
+						<OnClick>
+							<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="32" color="f97b03ff"/>
+						</OnClick>
+					</ButtonGraphics>
+				</ItemList>
+			</Item>
+
+			<Item name="#Keybinds_SteamDeck" align="t" sizeX="996" sizeY="900" origin="512 -520" hidden="true">
+				<!-- dummy -->
+			</Item>
+		</Item>
+</Item>
+
+<Item name="SteamDeckControllerMappingOptions" hidden="true">
+	<OnOpen>
+		<Action type="TriggerEvent" target="GUI_CAPTURE_INPUT"/>
+		<Action type="Show" target="howtoplay_steamdeck_options"/>
+	</OnOpen>
+	<OnClose>
+		<Action type="TriggerEvent" target="GUI_RELEASE_INPUT"/>
+		<Action type="Hide" target="howtoplay_steamdeck_options"/>
+	</OnClose>
+
+	<OnKeyDown key0="27" key1="32">
+		<Action type="Hide" target="SteamDeckControllerMappingOptions"/>
+	</OnKeyDown>
+
+	<Item origin="0 0" sizeX="9999" sizeY="9999" blurBackground="true">
+	</Item>
+
+	<StaticImage origin="0 0">
+		<RenderObject2D texture="data/textures/gui/bg_texture.dds" sizeX="7680" color="f0e3cc26" sizeY="1920" texRepeatX="3" texRepeatY="1"/>
+	</StaticImage>
+
+	<StaticImage name="ScreenBg" origin="0 0">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="2560" sizeY="9999" color="0c0b0bbf"/>
+		<StaticImage align="l" origin="-128 0">
+			<RenderObject2D texture="data/textures/gui/bg_edge.dds" flipX="true" />
+		</StaticImage>
+		<StaticImage align="r" origin="128 0">
+			<RenderObject2D texture="data/textures/gui/bg_edge.dds" flipY="true" />
+		</StaticImage>
+	</StaticImage>
+
+	<Item name="howtoplay_steamdeck_options" origin="0 0" hidden="true">
+		<OnOpen>
+			<Action type="AddChild" target="howtoplay_mobile_detailed"/>
+			<Action type="Show" target="howtoplay_mobile_detailed"/>
+		</OnOpen>
+		<OnClose>
+			<Action type="Hide" target="howtoplay_mobile_detailed"/>
+		</OnClose>
+	</Item>
+
+	<Item align="sv" origin="0 -688">
+		<StaticImage name="ScreenFooter" align="b" origin="0 -32">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="9999" sizeY="120" color="211e1d"/>
+		</StaticImage>
+
+		<!-- back button -->
+		<Button align="lb" origin="-950 -4">
+			<ButtonText align="l" origin="20 0" text="@menu_generic_back" font="header_2" textColor="f0e3cc"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="f0e3cc" flipX="false"/>
+				<ButtonText align="l" origin="20 0" text="@menu_generic_back" font="header_2" textColor="211e1d"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="40392b" flipX="false"/>
+				<Action type="Hide" target="SteamDeckControllerMappingOptions"/>
+			</OnClick>
+		</Button>
+	</Item>
+</Item>
+
+<StaticImage name="#KeyBindingDialog" origin="0 0" hidden="true">
+	<OnOpen>
+		<Action type="TriggerEvent" target="GUI_CAPTURE_INPUT"/>
+		<Action type="SetForeground" target="this"/>
+		<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_KEYBINDS_OPEN"/>
+	</OnOpen>
+
+	<OnClose>
+		<Action type="TriggerEvent" target="GUI_RELEASE_INPUT"/>
+	</OnClose>
+
+	<OnKeyDown key0="27">
+		<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_KEYBINDS_CANCEL"/>
+	</OnKeyDown>
+
+	<RenderObject2D texture="data/textures/gui/menu_pause_black.tga" color="fffffff9" sizeX="9999" sizeY="9999"/>
+
+	<StaticImage origin="0 12">
+		<RenderObject2D texture="data/textures/gui/square.tga" color="0c0b0b80" sizeX="1122" sizeY="690"/>
+	</StaticImage>
+
+	<OnScrollDown>
+		<Action type="ScrollListForward" target="#InputMap_List"/>
+	</OnScrollDown>
+	<OnScrollUp>
+		<Action type="ScrollListBackward" target="#InputMap_List"/>
+	</OnScrollUp>
+
+	<Item origin="0 0" sizeX="1300" sizeY="1382">
+		<StaticImage origin="0 0">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="40392b" sizeX="1300" sizeY="1382"/>
+		</StaticImage>
+
+		<!-- header -->
+		<StaticImage origin="0 0" align="t">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1300" sizeY="88" color="f97b03"/>
+
+			<!-- title -->
+			<StaticText origin="0 0" text="@keybind_menu_title" font="header_2" textColor="211e1d"/>
+
+			<!-- defaults -->
+			<StaticText text="@keybind_menu_default" align="br" origin="-100 3" font="header_4" textColor="201f1b" />
+			<Button origin="-50 0" align="br" stealFocus="true" tooltip="@keybind_menu_default1">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="48" sizeY="48" color="40392bbf"/>
+				<ButtonText text="1" font="header_4" textColor="f0e3cc"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="48" sizeY="48" color="f0e3cc"/>
+					<ButtonText text="1" font="header_4" textColor="40392b"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="48" sizeY="48" color="211e1de6"/>
+					<ButtonText text="1" font="header_4" textColor="f0e3cc"/>
+					<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_KEYBINDS_DEFAULT" iParam="1" />
+				</OnClick>
+			</Button>
+
+			<Button origin="0 0" align="br" stealFocus="true" tooltip="@keybind_menu_default2">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="48" sizeY="48" color="40392bbf"/>
+				<ButtonText text="2" font="header_4" textColor="f0e3cc"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="48" sizeY="48" color="f0e3cc"/>
+					<ButtonText text="2" font="header_4" textColor="40392b"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="48" sizeY="48" color="211e1de6"/>
+					<ButtonText text="2" font="header_4" textColor="f0e3cc"/>
+					<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_KEYBINDS_DEFAULT" iParam="2" />
+				</OnClick>
+			</Button>
+		</StaticImage>
+
+		<!-- header -->
+		<StaticImage origin="0 -88" align="t">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1300" sizeY="66" color="0c0b0bcc"/>
+			<Item origin="264 0" align="l">
+				<StaticText text="@keybind_menu_code"  font="paragraph_2" textColor="f0e3cc"/>
+			</Item>
+			<Item origin="-604 0" align="r">
+				<StaticText text="@keybind_menu_bind1"  font="paragraph_2" textColor="f0e3cc"/>
+			</Item>
+			<Item origin="-210 0" align="r">
+				<StaticText text="@keybind_menu_bind2"  font="paragraph_2" textColor="f0e3cc"/>
+			</Item>
+		</StaticImage>
+
+		<!-- keys list  -->
+		<Item name="#InputMap_ItemTemplate" origin="0 0" sizeX="1268" sizeY="80" align="l" hidden="true">
+			<StaticImage origin="0 0" align="l" name="#bg" >
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1268" sizeY="80" color="0c0b0bcc"/>
+			</StaticImage>
+
+			<Item origin="5 0" sizeX="520" align="l">
+				<StaticText name="#event" origin="0 0" align="l" text="@keybind_toggle_play" wordWrap="true" font="paragraph_2" textColor="f0e3cc"/>
+			</Item>
+
+			<Item origin="0 0" align="r" sizeX="768" sizeY="60">
+				<Button name="#bind1" origin="16 0" align="l">
+					<ButtonText origin="0 0" text="@keybind_toggle_play" align="" font="paragraph_2" textColor="a08f80"/>
+					<RenderObject2D texture="data/textures/gui/menu_class_background.tga" color="aaaaaaff"/>
+					<OnHover>
+						<ButtonText origin="0 0" text="@keybind_toggle_play" align="" font="paragraph_2" textColor="f0e3cc"/>
+						<RenderObject2D texture="data/textures/gui/menu_class_background.tga" />
+					</OnHover>
+					<OnClick>
+						<ButtonText origin="0 0" text="@keybind_toggle_play" align="" font="paragraph_2" textColor="f0e3cc" />
+						<RenderObject2D texture="data/textures/gui/menu_class_background.tga" color="000000ff"/>
+						<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_KEYBINDS_FOCUS"/>
+					</OnClick>
+					<OnScrollDown>
+						<Action type="ScrollListForward" target="#InputMap_List"/>
+					</OnScrollDown>
+					<OnScrollUp>
+						<Action type="ScrollListBackward" target="#InputMap_List"/>
+					</OnScrollUp>
+				</Button>
+
+				<Button name="#bind2" origin="-6 0" align="r">
+					<ButtonText origin="0 0" text="@keybind_toggle_play" align="" font="paragraph_2" textColor="a08f80"/>
+					<RenderObject2D texture="data/textures/gui/menu_class_background.tga" color="aaaaaaff"/>
+					<OnHover>
+						<ButtonText origin="0 0" text="@keybind_toggle_play" align="" font="paragraph_2" textColor="f0e3cc"/>
+						<RenderObject2D texture="data/textures/gui/menu_class_background.tga" />
+					</OnHover>
+					<OnClick>
+						<ButtonText origin="0 0" text="@keybind_toggle_play" align="" font="paragraph_2" textColor="f0e3cc" />
+						<RenderObject2D texture="data/textures/gui/menu_class_background.tga" color="000000ff"/>
+						<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_KEYBINDS_FOCUS"/>
+					</OnClick>
+					<OnScrollDown>
+						<Action type="ScrollListForward" target="#InputMap_List"/>
+					</OnScrollDown>
+					<OnScrollUp>
+						<Action type="ScrollListBackward" target="#InputMap_List"/>
+					</OnScrollUp>
+				</Button>
+			</Item>
+
+
+			<!-- this here for when scrolling on the empty space between the buttons -->
+			<OnScrollDown>
+				<Action type="ScrollListForward" target="#InputMap_List"/>
+			</OnScrollDown>
+			<OnScrollUp>
+				<Action type="ScrollListBackward" target="#InputMap_List"/>
+			</OnScrollUp>
+		</Item>
+
+		<ItemList name="#InputMap_List" hidden="false" align="t" origin="0 -156" sizeX="1300" sizeY="1140" direction="y" clipChildren="true">
+			<ButtonGraphics align="r" origin="0 0">
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="32" color="f97b0340"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="32" color="f97b03ff"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/gui/square.tga" sizeX="32" sizeY="32" color="f97b03ff"/>
+				</OnClick>
+			</ButtonGraphics>
+		</ItemList>
+
+		<!-- close button -->
+		<StaticImage origin="0 0" align="b">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1300" sizeY="88" color="0c0b0bcc"/>
+			<Button origin="0 0" align="c" >
+				<ButtonText align="c" origin="0 0" text="@menu_generic_close" font="header_2" textColor="f0e3cc"/>
+				<OnHover>
+					<RenderObject2D texture="data/textures/gui/menu_select.dds" color="f0e3cc" flipX="false"/>
+					<ButtonText align="c" origin="0 0" text="@menu_generic_close" font="header_2" textColor="40392b"/>
+				</OnHover>
+				<OnClick>
+					<RenderObject2D texture="data/textures/gui/menu_select.dds" color="0c0b0b80" flipX="false"/>
+					<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_KEYBINDS_CANCEL"/>
+				</OnClick>
+			</Button>
+		</StaticImage>
+
+		<!-- info card -->
+		<StaticImage name="#KeybindInfo" origin="0 0" align="" hidden="true">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="800" sizeY="76" color="000000EE"/>
+
+			<StaticText origin="0 -6" align="t" text="@keybind_menu_bind_tips" font="paragraph_2" textColor="f0e3cc"/>
+			<StaticText origin="0 -38" align="t" name="#error" text="@keybind_menu_bind_tips" font="paragraph_2" textColor="f0a377" hidden="true"/>
+		</StaticImage>
+	</Item>
+</StaticImage>
+
+
+<Item name="#ImportSavegamesDialog" origin="0 440" hidden="true">
+	<OnOpen>
+		<Action type="TriggerEvent" target="GUI_CAPTURE_INPUT"/>
+		<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_IMPORT_PROGRESS_INIT"/>
+	</OnOpen>
+
+	<OnClose>
+		<Action type="TriggerEvent" target="GUI_RELEASE_INPUT"/>
+	</OnClose>
+
+	<OnKeyDown key0="27">
+		<Action type="Hide" target="this"/>
+		<Action type="TriggerEvent" target="GUI_GAME_MESSAGEBOX_NO"/>
+	</OnKeyDown>
+
+	<Item origin="0 0" sizeX="9999" sizeY="9999" blurBackground="true" blurColor="323232">
+	</Item>
+
+	<StaticImage origin="0 12">
+		<RenderObject2D texture="data/textures/gui/square.tga" color="0c0b0b80" sizeX="1016" sizeY="490"/>
+	</StaticImage>
+
+	<Item origin="0 0" sizeX="1000" sizeY="450">
+		<StaticImage origin="0 0">
+			<RenderObject2D texture="data/textures/gui/square.tga" color="40392b" sizeX="1000" sizeY="450"/>
+		</StaticImage>
+
+		<!--
+		<StaticImage align="t" origin="0 -64">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1000" sizeY="286" color="0c0b0b80"/>
+				<StaticText name="#TextLine" origin="0 4" text="Test" font="paragraph_1" textColor="f0e3cc" wordWrap="true"/>
+		</StaticImage>
+		-->
+
+		<StaticImage origin="0 24" align="t">
+			<RenderObject2D texture="data/textures/gui/square.tga" align="t" sizeX="1000" sizeY="88" color="f97b03"/>
+			<StaticText origin="0 0" text="@menu_options_savegames_enter_code" font="header_2" fontAutoDownsize="true" textColor="211e1d"/>
+		</StaticImage>
+
+		<Editbox name="#ImportSavegamesDialog_Editbox" align="c" origin="0 0" acceptNumbers="false" acceptLetters="true" maxCharacters="6" forceUppercase="true" focusedTextColor="ffffffff" unfocusWhenEmpty="false">
+			<TextFormat origin="0 0" align="c" font="header_2" text="" textColor="f0e3cc" wordWrap="true"/>
+			<RenderObject2D texture="data/textures/gui/menu_darkbrown_background.tga" color="0000005a" sizeX="280" sizeY="100"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/menu_darkbrown_background.tga" color="0000007a" sizeX="280" sizeY="100"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/menu_darkbrown_background.tga" color="0000007a" sizeX="280" sizeY="100"/>
+			</OnClick>
+			<Cursor>
+				<RenderObject2D texture="data/textures/gui/editbox_cursor.tga" scaleY="2.5"/>
+			</Cursor>
+		</Editbox>
+
+		<Button origin="18 16" align="lb" >
+			<ButtonText align="l" origin="20 0" text="@menu_generic_cancel" font="header_2" textColor="f0e3cc"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="f0e3cc" flipX="false"/>
+				<ButtonText align="l" origin="20 0" text="@menu_generic_cancel" font="header_2" textColor="40392b"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="0c0b0b80" flipX="false"/>
+				<Action type="Hide" target="#ImportSavegamesDialog"/>
+			</OnClick>
+		</Button>
+
+		<Button origin="-18 16" align="rb">
+			<ButtonText align="r" origin="-20 0" text="@menu_generic_ok" font="header_2" textColor="f0e3cc"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="f0e3cc" flipX="true"/>
+				<ButtonText align="r" origin="-20 0" text="@menu_generic_ok" font="header_2" textColor="40392b"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/button_hover_01.tga" color="0c0b0b80" flipX="true"/>
+				<Action type="Hide" target="#ImportSavegamesDialog"/>
+				<Action type="TriggerEvent" target="GUI_GAME_OPTIONS_IMPORT_PROGRESS"/>
+			</OnClick>
+		</Button>
+	</Item>
+</Item>
+
+</GUIItems>

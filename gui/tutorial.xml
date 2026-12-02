@@ -1,0 +1,93 @@
+<GUIItems>
+
+<!-- Interactive tutorial (see src/Common/Tutorial.cpp). Everything here is shown, hidden and filled in by code -->
+
+<!-- instruction panel. The background is top-aligned and its height is set by code to fit the text -->
+<Item name="Tutorial_Panel" align="ct" origin="0 -85" sizeX="1600" hidden="true">
+	<OnOpen>
+		<Action type="SetForeground" target="this"/>
+	</OnOpen>
+
+	<StaticImage align="t" blurBackground="true">
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="1600" sizeY="120" color="0c0b0be6"/>
+		<StaticImage name="#Accent" align="l">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="8" sizeY="120" color="f97b03"/>
+		</StaticImage>
+		<StaticText name="#Counter" align="lt" origin="24 -8" text="1/1" font="paragraph_1" textColor="f97b03"/>
+		<StaticText name="#Text" align="t" origin="0 -48" sizeX="1570" wordWrap="true" text="" font="paragraph_2" textColor="f0e3cc"/>
+
+		<Button name="#GotIt" align="rb" origin="-20 16" sizeX="220" sizeY="56" hidden="true">
+			<ButtonText text="@tut_got_it" align="c" font="header_5" textColor="201f1b"/>
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="220" sizeY="56" color="f97b03"/>
+			<OnHover>
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="220" sizeY="56" color="f0e3cc"/>
+				<ButtonText text="@tut_got_it" align="c" font="header_5" textColor="201f1b"/>
+			</OnHover>
+			<OnClick>
+				<RenderObject2D texture="data/textures/gui/square.tga" sizeX="220" sizeY="56" color="f97b03"/>
+				<ButtonText text="@tut_got_it" align="c" font="header_5" textColor="201f1b"/>
+				<Action type="TriggerEvent" target="GUI_GAME_TUTORIAL_GOT_IT"/>
+			</OnClick>
+		</Button>
+	</StaticImage>
+</Item>
+
+<!-- controls reminder on the left side of the screen -->
+<Item name="Tutorial_SidePanel" align="l" origin="40 0" sizeX="460" sizeY="420" hidden="true">
+	<OnOpen>
+		<Action type="SetForeground" target="this"/>
+	</OnOpen>
+
+	<StaticImage>
+		<RenderObject2D texture="data/textures/gui/square.tga" sizeX="460" sizeY="420" color="0c0b0be6"/>
+		<StaticImage align="t">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="460" sizeY="56" color="f97b03"/>
+			<StaticText text="@tut_sidepanel_title" align="l" origin="20 0" font="header_5" textColor="201f1b"/>
+		</StaticImage>
+		<StaticText name="#Text" align="lt" origin="20 -76" sizeX="420" wordWrap="true" text="" font="paragraph_3" textColor="f0e3cc"/>
+	</StaticImage>
+</Item>
+
+<!-- in-map popups. The sample is cloned for each popup and the clones are added to this parent -->
+<Item hidden="true">
+	<OnOpen>
+		<Action type="MoveToBackground" target="this"/>
+	</OnOpen>
+
+	<!-- lights on the targets the current step needs a path or position on. The sample is cloned for each light and the clones are added to this item,
+		 which comes before the popups so the lights are drawn under them -->
+	<Item>
+		<StaticImage name="#Tutorial_Light" hidden="true">
+			<RenderObject2D texture="data/textures/gui/tutorial_light.png" blendMode="add_masked"/>
+		</StaticImage>
+	</Item>
+
+	<Item name="#Tutorial_Popup" origin="0 0" hidden="true">
+		<StaticImage origin="0 0">
+			<RenderObject2D texture="data/textures/gui/square.tga" sizeX="100" sizeY="40" color="0c0b0be6"/>
+			<StaticText name="#Text" origin="0 0" text="" align="c" font="paragraph_2" textColor="f97b03"/>
+		</StaticImage>
+	</Item>
+</Item>
+
+<!-- finger that demonstrates a step's gesture. This item's origin is the tip of the finger, so the images are offset by the tip's distance from their center -->
+<Item name="Tutorial_Finger" hidden="true">
+	<OnOpen>
+		<Action type="SetForeground" target="this"/>
+	</OnOpen>
+
+	<!-- the game's long-press wheel (ANIM_FX_RELOAD_TIMER). Its size and frame are set by code -->
+	<StaticImage name="#Wheel" hidden="true">
+		<RenderObject2D texture="data/textures/gui_ingame/reload.dds" scale="1.5">
+			<TextureAnimation frameWidth="128" frameHeight="128" startFrame="0" endFrame="31" animationTimeMS="500" numLoops="0"/>
+		</RenderObject2D>
+	</StaticImage>
+	<StaticImage name="#Hover" origin="15 -45">
+		<RenderObject2D texture="data/textures/gui/touch/tutorial_touch_finger.png" scale="1.5"/>
+	</StaticImage>
+	<StaticImage name="#Pressed" origin="15 -45" hidden="true">
+		<RenderObject2D texture="data/textures/gui/touch/tutorial_touch_long1.png" scale="1.5"/>
+	</StaticImage>
+</Item>
+
+</GUIItems>

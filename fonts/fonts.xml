@@ -1,0 +1,25 @@
+<Fonts>
+	<Font name="paragraph_3" type="hybrid" size="36" file="data/fonts/NotoSans-Medium.ttf"/>
+
+		<!-- NOTE: these should not be used/referenced in the UI files, they're only used by the game when downsizing fonts to fit, in the localized versions -->
+		<Font name="paragraph_3_1" type="hybrid" size="34" file="data/fonts/NotoSans-Medium.ttf"/>
+		<Font name="paragraph_3_2" type="hybrid" size="32" file="data/fonts/NotoSans-Medium.ttf"/>
+	
+	<Font name="paragraph_2" type="hybrid" size="40" forceCharHeight="50" file="data/fonts/NotoSans-Medium.ttf"/> <!-- hardcoded char height to make it more compact, the space between the lines was previously too much -->
+		<!-- NOTE: these should not be used/referenced in the UI files, they're only used by the game when downsizing fonts to fit, in the localized versions -->
+		<Font name="paragraph_2_1" type="hybrid" size="38" file="data/fonts/NotoSans-Medium.ttf"/>	
+
+	<Font name="paragraph_1" type="hybrid" size="44" forceCharHeight="54" file="data/fonts/NotoSans-Medium.ttf"/>
+
+	<Font name="header_5" type="hybrid" size="46" file="data/fonts/bebasneuepro-bold.ttf"/>
+		<!-- NOTE: these should not be used/referenced in the UI files, they're only used by the game when downsizing fonts to fit, in the localized versions -->
+		<Font name="header_5_1" type="hybrid" size="40" file="data/fonts/bebasneuepro-bold.ttf"/>
+	<Font name="header_4" type="hybrid" size="52" file="data/fonts/bebasneuepro-bold.ttf"/>
+	<Font name="header_3" type="hybrid" size="64" file="data/fonts/bebasneuepro-bold.ttf"/>
+	<Font name="header_2" type="hybrid" size="80" file="data/fonts/bebasneuepro-bold.ttf"/>
+	<Font name="header_1" type="hybrid" size="160" file="data/fonts/bebasneuepro-bold.ttf"/>
+
+
+	<!-- size is not relevant, it can be changed by the editor -->
+	<Font name="editor" type="hybrid" size="4" file="data/fonts/NotoSans-Medium.ttf"/>
+</Fonts>
